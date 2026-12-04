@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/claude-code.blocks.json",
+  "title": "Claude Code message content block",
+  "x-cli": "claude.block",
+  "x-source": {
+    "agent": "Claude Code",
+    "location": "~/.claude/projects/**/*.jsonl",
+    "format": "jsonl",
+    "unit": "each element of message.content when it is an array"
+  },
+  "x-provenance": "measured",
+  "x-discriminator": "type",
+  "x-known-unmodeled": [
+    "document",
+    "server_tool_use",
+    "web_search_tool_result"
+  ],
+  "oneOf": [
+    {
+      "$ref": "#/$defs/text"
+    },
+    {
+      "$ref": "#/$defs/tool_use"
+    },
+    {
+      "$ref": "#/$defs/tool_result"
+    },
+    {
+      "$ref": "#/$defs/thinking"
+    },
+    {
+      "$ref": "#/$defs/redacted_thinking"
+    },
+    {
+      "$ref": "#/$defs/image"
+    },
+    {
+      "$ref": "#/$defs/tool_addition"
+    }
+  ],
+  "$defs": {
+    "text": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "text"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "tool_use": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "tool_use"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "input": {
+          "type": [
+            "object",
+            "array",
+            "string"
+          ]
+        },
+        "caller": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "name",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "tool_result": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "tool_result"
+        },
+        "tool_use_id": {
+          "type": "string"
+        },
+        "content": {
+          "type": [
+            "string",
+            "array",
+            "object",
+            "null"
+          ]
+        },
+        "is_error": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "tool_use_id"
+      ],
+      "additionalProperties": false
+    },
+    "thinking": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "thinking"
+        },
+        "thinking": {
+          "type": "string"
+        },
+        "signature": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "redacted_thinking": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "redacted_thinking"
+        },
+        "data": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "image": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "image"
+        },
+        "source": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "tool_addition": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "tool_addition"
+        },
+        "tool": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "tool"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

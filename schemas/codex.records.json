@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/codex.records.json",
+  "title": "Codex rollout record",
+  "x-cli": "codex",
+  "x-source": {
+    "agent": "Codex",
+    "location": "~/.codex/sessions/**/rollout-*.jsonl",
+    "format": "jsonl",
+    "unit": "one JSON object per line"
+  },
+  "x-provenance": "measured",
+  "x-discriminator": "type",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/session_meta"
+    },
+    {
+      "$ref": "#/$defs/response_item"
+    },
+    {
+      "$ref": "#/$defs/turn_context"
+    },
+    {
+      "$ref": "#/$defs/event_msg"
+    },
+    {
+      "$ref": "#/$defs/compacted"
+    },
+    {
+      "$ref": "#/$defs/token_usage_record"
+    },
+    {
+      "$ref": "#/$defs/inter_agent_communication_metadata"
+    },
+    {
+      "$ref": "#/$defs/world_state"
+    }
+  ],
+  "$defs": {
+    "session_meta": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "session_meta"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        },
+        "ordinal": {
+          "type": "number"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "timestamp",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "response_item": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "response_item"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        },
+        "ordinal": {
+          "type": "number"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "timestamp",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "turn_context": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "turn_context"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        },
+        "ordinal": {
+          "type": "number"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "timestamp",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "event_msg": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event_msg"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        },
+        "ordinal": {
+          "type": "number"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "timestamp",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "compacted": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "compacted"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        },
+        "ordinal": {
+          "type": "number"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "timestamp",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "token_usage_record": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "token_usage_record"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        },
+        "ordinal": {
+          "type": "number"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "timestamp",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "inter_agent_communication_metadata": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "inter_agent_communication_metadata"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        },
+        "ordinal": {
+          "type": "number"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "timestamp",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "world_state": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "world_state"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        },
+        "ordinal": {
+          "type": "number"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "timestamp",
+        "payload"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "description": "Every line is {timestamp, type, payload} plus optional ordinal/metadata. The payload shape depends on type (and payload.type) and is not modeled here yet. token_usage_record is where Codex writes token usage."
+}

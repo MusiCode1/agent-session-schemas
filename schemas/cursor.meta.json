@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/cursor.meta.json",
+  "title": "Cursor chat store metadata",
+  "x-cli": "cursor.meta",
+  "x-source": {
+    "agent": "Cursor CLI",
+    "location": "~/.cursor/{chats,acp-sessions}/**/store.db",
+    "format": "sqlite",
+    "unit": "table meta(value): hex-encoded JSON object"
+  },
+  "x-provenance": "measured",
+  "type": "object",
+  "properties": {
+    "agentId": {
+      "type": "string"
+    },
+    "latestRootBlobId": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    },
+    "isRunEverything": {
+      "type": "boolean"
+    },
+    "createdAt": {
+      "type": "number"
+    },
+    "blobEncryptionKey": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "subagentInfo": {
+      "type": "object"
+    },
+    "approvalMode": {
+      "type": "string"
+    },
+    "lastUsedModel": {
+      "type": "string"
+    }
+  },
+  "required": [],
+  "additionalProperties": false
+}

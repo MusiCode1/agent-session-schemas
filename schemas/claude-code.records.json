@@ -1,0 +1,537 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/claude-code.records.json",
+  "title": "Claude Code session record",
+  "x-cli": "claude",
+  "x-source": {
+    "agent": "Claude Code",
+    "location": "~/.claude/projects/**/*.jsonl",
+    "format": "jsonl",
+    "unit": "one JSON object per line"
+  },
+  "x-provenance": "measured",
+  "x-discriminator": "type",
+  "x-known-unmodeled": [
+    "summary",
+    "system",
+    "attachment",
+    "agent-setting",
+    "file-history-snapshot",
+    "atis-latch",
+    "last-prompt",
+    "ai-title",
+    "queue-operation",
+    "mode",
+    "custom-title",
+    "agent-name",
+    "cost-state",
+    "permission-mode"
+  ],
+  "oneOf": [
+    {
+      "$ref": "#/$defs/user"
+    },
+    {
+      "$ref": "#/$defs/assistant"
+    },
+    {
+      "$ref": "#/$defs/api-request"
+    },
+    {
+      "$ref": "#/$defs/api-request-shape"
+    },
+    {
+      "$ref": "#/$defs/api-request-blob"
+    }
+  ],
+  "$defs": {
+    "user": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "user"
+        },
+        "uuid": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "parentUuid": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Previous record in the conversation tree; null at the root."
+        },
+        "isSidechain": {
+          "type": "boolean",
+          "description": "True in subagent transcripts."
+        },
+        "userType": {
+          "type": "string"
+        },
+        "entrypoint": {
+          "type": "string"
+        },
+        "cwd": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "gitBranch": {
+          "type": "string"
+        },
+        "message": {
+          "type": "object"
+        },
+        "promptId": {
+          "type": "string"
+        },
+        "toolUseResult": {
+          "type": [
+            "object",
+            "string",
+            "array"
+          ],
+          "description": "Structured result of the tool runner. Seen as object, string and array."
+        },
+        "sourceToolAssistantUUID": {
+          "type": "string"
+        },
+        "sourceToolUseID": {
+          "type": "string"
+        },
+        "isMeta": {
+          "type": "boolean"
+        },
+        "promptSource": {
+          "type": "string"
+        },
+        "origin": {
+          "type": [
+            "string",
+            "object"
+          ],
+          "description": "Seen as an object, not only a string."
+        },
+        "turnOrigin": {
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "permissionMode": {
+          "type": "string"
+        },
+        "toolDenialKind": {
+          "type": "string"
+        },
+        "queueSkipAttachments": {},
+        "turnCompanion": {},
+        "classifierMetaLines": {},
+        "advisorModel": {},
+        "apiBlockIndex": {
+          "type": "number"
+        },
+        "requestId": {
+          "type": "string"
+        },
+        "effort": {
+          "type": "string"
+        },
+        "perTurnEffort": {},
+        "wireToolInputs": {
+          "type": [
+            "object",
+            "array",
+            "null"
+          ]
+        },
+        "slug": {
+          "type": "string"
+        },
+        "agentId": {
+          "type": "string"
+        },
+        "attributionAgent": {
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "wireIngestContext": {
+          "type": "object"
+        },
+        "attributionSkill": {
+          "type": "string"
+        },
+        "attributionMcpServer": {
+          "type": "string"
+        },
+        "attributionMcpTool": {
+          "type": "string"
+        },
+        "mcpMeta": {
+          "type": "object"
+        },
+        "isVisibleInTranscriptOnly": {
+          "type": "boolean"
+        },
+        "isCompactSummary": {
+          "type": "boolean"
+        },
+        "isApiErrorMessage": {
+          "type": "boolean"
+        },
+        "error": {
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "isAbortedMidStream": {
+          "type": "boolean"
+        },
+        "supersedesUuids": {
+          "type": "array"
+        },
+        "permissionDecision": {
+          "type": "object"
+        },
+        "imagePasteIds": {
+          "type": "array"
+        },
+        "session_id": {
+          "type": "string",
+          "description": "Duplicate of sessionId written by the same CLI version; always equal to it."
+        },
+        "serverClassifierRequest": {
+          "type": [
+            "object",
+            "string"
+          ]
+        },
+        "serverClassifierContext": {
+          "type": [
+            "object",
+            "string"
+          ]
+        },
+        "turnPosition": {
+          "type": [
+            "number",
+            "string",
+            "object"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "uuid",
+        "timestamp",
+        "sessionId"
+      ],
+      "additionalProperties": false
+    },
+    "assistant": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "assistant"
+        },
+        "uuid": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "message": {
+          "type": "object"
+        },
+        "parentUuid": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Previous record in the conversation tree; null at the root."
+        },
+        "isSidechain": {
+          "type": "boolean",
+          "description": "True in subagent transcripts."
+        },
+        "userType": {
+          "type": "string"
+        },
+        "entrypoint": {
+          "type": "string"
+        },
+        "cwd": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "gitBranch": {
+          "type": "string"
+        },
+        "apiBlockIndex": {
+          "type": "number"
+        },
+        "requestId": {
+          "type": "string"
+        },
+        "effort": {
+          "type": "string"
+        },
+        "perTurnEffort": {},
+        "wireToolInputs": {
+          "type": [
+            "object",
+            "array",
+            "null"
+          ]
+        },
+        "isMeta": {
+          "type": "boolean"
+        },
+        "sourceToolUseID": {
+          "type": "string"
+        },
+        "advisorModel": {},
+        "sourceToolAssistantUUID": {
+          "type": "string"
+        },
+        "promptId": {
+          "type": "string"
+        },
+        "origin": {
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "turnOrigin": {
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "slug": {
+          "type": "string"
+        },
+        "agentId": {
+          "type": "string"
+        },
+        "attributionAgent": {
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "wireIngestContext": {
+          "type": "object"
+        },
+        "attributionSkill": {
+          "type": "string"
+        },
+        "attributionMcpServer": {
+          "type": "string"
+        },
+        "attributionMcpTool": {
+          "type": "string"
+        },
+        "mcpMeta": {
+          "type": "object"
+        },
+        "isVisibleInTranscriptOnly": {
+          "type": "boolean"
+        },
+        "isCompactSummary": {
+          "type": "boolean"
+        },
+        "isApiErrorMessage": {
+          "type": "boolean"
+        },
+        "error": {
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "isAbortedMidStream": {
+          "type": "boolean"
+        },
+        "supersedesUuids": {
+          "type": "array"
+        },
+        "apiErrorStatus": {
+          "type": [
+            "string",
+            "number",
+            "object"
+          ]
+        },
+        "quotaLimits": {
+          "type": "object"
+        },
+        "requestedModel": {
+          "type": "string"
+        },
+        "thinkingDurationMs": {
+          "type": "number"
+        },
+        "thinkingDisplay": {
+          "type": "string"
+        },
+        "requestRef": {
+          "type": "string"
+        },
+        "session_id": {
+          "type": "string",
+          "description": "Duplicate of sessionId written by the same CLI version; always equal to it."
+        },
+        "serverClassifierRequest": {
+          "type": [
+            "object",
+            "string"
+          ]
+        },
+        "serverClassifierContext": {
+          "type": [
+            "object",
+            "string"
+          ]
+        },
+        "turnPosition": {
+          "type": [
+            "number",
+            "string",
+            "object"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "uuid",
+        "timestamp",
+        "sessionId",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "api-request": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "api-request"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "querySource": {
+          "type": "string"
+        },
+        "shapeHash": {
+          "type": "string"
+        },
+        "params": {
+          "type": "object"
+        },
+        "keep": {
+          "type": "number"
+        },
+        "tail": {
+          "type": "array"
+        },
+        "cacheControl": {
+          "type": "array"
+        },
+        "requestDigest": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "sessionId",
+        "id",
+        "timestamp"
+      ],
+      "additionalProperties": false
+    },
+    "api-request-shape": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "api-request-shape"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "shapeHash": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "shape": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "sessionId",
+        "shapeHash"
+      ],
+      "additionalProperties": false
+    },
+    "api-request-blob": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "api-request-blob"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "hash": {
+          "type": "string"
+        },
+        "message": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "sessionId",
+        "hash"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "description": "Claude Code writes one record per line. Each content block of an API response becomes its own assistant record (same requestId, increasing apiBlockIndex), so a record may hold only a thinking block. The api-request* records are API infrastructure and carry no conversation text."
+}

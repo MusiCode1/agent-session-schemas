@@ -1,0 +1,88 @@
+# agent-session-schemas
+
+Schemas for the files that coding agents write to disk: Claude Code, Codex, Cursor and OpenCode so far.
+They are measured against real session stores, not copied from documentation.
+They come with strict [ArkType](https://arktype.io) validators and a checker that tells you when a vendor changes its format.
+
+Every tool that reads agent sessions keeps its own parsers, and they break the same way whenever a vendor adds a field.
+This repository is meant to be the shared part.
+
+## What is here
+
+| Path | What |
+|---|---|
+| `schemas/*.json` | **Source of truth.** JSON Schema (2020-12), one file per record family, plus `x-` annotations |
+| `src/generated/` | Derived from the JSON: ArkType validators, TypeScript types, a runtime catalog. Never edited by hand |
+| `src/validate.ts` | `validateRecord()`: routes a record by its discriminator and names each problem |
+| `src/corpus.ts` | `checkCorpus()`: runs every schema over the stores in a home directory, read-only |
+| `src/drift.ts` | `recordDrift()`: remembers which violations appeared or went away between runs |
+
+| Schema file | Agent | Store | Unit |
+|---|---|---|---|
+| `claude-code.records` | Claude Code | `~/.claude/projects/**/*.jsonl` | one line |
+| `claude-code.blocks` | Claude Code | same | one element of `message.content` |
+| `codex.records` | Codex | `~/.codex/sessions/**/rollout-*.jsonl` | one line (envelope only; payloads not modeled yet) |
+| `cursor.blobs` | Cursor CLI | `~/.cursor/{chats,acp-sessions}/**/store.db` | a JSON blob with a `role` |
+| `cursor.meta` | Cursor CLI | same | the hex-encoded JSON in table `meta` |
+| `opencode.session` | OpenCode | `~/.local/share/opencode/opencode.db` | one row of table `session` |
+
+## Schema conventions
+
+- Each record kind is an object schema with `additionalProperties: false`. An undeclared key is a finding, not noise.
+- Files with several kinds set `x-discriminator` (e.g. `type`), list each kind under `$defs` with a `const` discriminator, and reference all of them from `oneOf`.
+- `x-known-unmodeled` lists kinds that exist but are not modeled. They are counted, not reported.
+- A property without `type` accepts any value. `"object"` means a non-array object, as in JSON Schema.
+- `x-source` says where the data lives. `x-provenance` says how the schema was derived (`measured`, `docs` or `source`).
+- Only keys and types are recorded. Never put values from a real session in a schema, a test or an issue.
+
+## Use
+
+```ts
+import { validators, validateRecord, schemaFor, type ClaudeCodeRecordsUser } from "agent-session-schemas";
+
+// Authoritative ArkType validator for one kind
+const out = validators.claudeCodeRecords.user(record);
+
+// Or route by discriminator and get named violations
+validateRecord(schemaFor("claude"), record);
+// → [{ cli: "claude", record: "user", field: "newField", kind: "unknown-field" }]
+```
+
+Install from GitHub, pinned to a tag:
+
+```sh
+bun add github:MusiCode1/agent-session-schemas#v0.1.0
+```
+
+The package ships TypeScript sources and targets Bun (`checkCorpus` uses `bun:sqlite`).
+The validators and types work in any TypeScript runtime.
+
+## Check your own sessions
+
+```sh
+bun src/cli.ts check                      # all sources under $HOME
+bun src/cli.ts check --cli claude --limit 50
+bun src/cli.ts check --json > report.json
+bun src/cli.ts drift --state-dir ~/.local/state/agent-session-schemas
+```
+
+`check` exits 1 when anything does not match.
+The report contains key names, JSON types, counts, CLI versions and file paths, never field values.
+`drift` keeps `known.json`, `events.jsonl` and `drift.md` in the state directory, so you can see when a field first showed up.
+It only records drift: changing `schemas/` stays a reviewed, manual step.
+
+## Develop
+
+```sh
+bun install
+bun run generate          # after editing schemas/*.json
+bun run check:generated   # CI fails if src/generated is stale
+bun test
+bun run typecheck
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to add a field, a record kind or a new agent.
+
+## License
+
+[MIT](LICENSE)

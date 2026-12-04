@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/opencode.session.json",
+  "title": "OpenCode session row",
+  "x-cli": "opencode.session",
+  "x-source": {
+    "agent": "OpenCode",
+    "location": "~/.local/share/opencode/opencode.db",
+    "format": "sqlite",
+    "unit": "one row of table session"
+  },
+  "x-provenance": "measured",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "workspace_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "parent_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fork_session_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "slug": {
+      "type": "string"
+    },
+    "directory": {
+      "type": "string"
+    },
+    "path": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "share_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "summary_additions": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "summary_deletions": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "summary_files": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "summary_diffs": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "metadata": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cost": {
+      "type": "number"
+    },
+    "tokens_input": {
+      "type": "number"
+    },
+    "tokens_output": {
+      "type": "number"
+    },
+    "tokens_reasoning": {
+      "type": "number"
+    },
+    "tokens_cache_read": {
+      "type": "number"
+    },
+    "tokens_cache_write": {
+      "type": "number"
+    },
+    "revert": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "permission": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "agent": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "time_created": {
+      "type": "number"
+    },
+    "time_updated": {
+      "type": "number"
+    },
+    "time_compacting": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "time_archived": {
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "additionalProperties": false
+}

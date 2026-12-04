@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/cursor.blobs.json",
+  "title": "Cursor chat store message blob",
+  "x-cli": "cursor.blob",
+  "x-source": {
+    "agent": "Cursor CLI",
+    "location": "~/.cursor/{chats,acp-sessions}/**/store.db",
+    "format": "sqlite",
+    "unit": "JSON rows of table blobs(data) that carry a role; protobuf blobs and JSON blobs without a role are not messages"
+  },
+  "x-provenance": "measured",
+  "x-discriminator": "role",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/user"
+    },
+    {
+      "$ref": "#/$defs/assistant"
+    },
+    {
+      "$ref": "#/$defs/tool"
+    },
+    {
+      "$ref": "#/$defs/system"
+    }
+  ],
+  "$defs": {
+    "user": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "const": "user"
+        },
+        "content": {
+          "type": [
+            "string",
+            "array"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "providerOptions": {
+          "type": "object"
+        },
+        "version": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "hooks": {
+          "type": [
+            "array",
+            "object"
+          ]
+        }
+      },
+      "required": [
+        "role",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "assistant": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "const": "assistant"
+        },
+        "content": {
+          "type": [
+            "string",
+            "array"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "providerOptions": {
+          "type": "object"
+        },
+        "version": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "hooks": {
+          "type": [
+            "array",
+            "object"
+          ]
+        }
+      },
+      "required": [
+        "role",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "tool": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "const": "tool"
+        },
+        "content": {
+          "type": [
+            "string",
+            "array"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "providerOptions": {
+          "type": "object"
+        },
+        "version": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "hooks": {
+          "type": [
+            "array",
+            "object"
+          ]
+        }
+      },
+      "required": [
+        "role",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "system": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "const": "system"
+        },
+        "content": {
+          "type": [
+            "string",
+            "array"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "providerOptions": {
+          "type": "object"
+        },
+        "version": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "hooks": {
+          "type": [
+            "array",
+            "object"
+          ]
+        }
+      },
+      "required": [
+        "role",
+        "content"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "description": "Cursor stores messages as content-addressed blobs. Only JSON blobs with a role are messages; protobuf blobs and role-less JSON blobs are skipped."
+}
