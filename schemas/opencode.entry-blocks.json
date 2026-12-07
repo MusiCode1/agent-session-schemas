@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/opencode.entry-blocks.json",
+  "title": "OpenCode 2 assistant content block",
+  "x-cli": "opencode.entry.block",
+  "x-source": {
+    "agent": "OpenCode",
+    "location": "~/.local/share/opencode/opencode.db",
+    "format": "sqlite",
+    "unit": "each element of content in an assistant session_message"
+  },
+  "x-provenance": "measured",
+  "x-discriminator": "type",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/reasoning"
+    },
+    {
+      "$ref": "#/$defs/tool"
+    },
+    {
+      "$ref": "#/$defs/text"
+    }
+  ],
+  "$defs": {
+    "reasoning": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "reasoning"
+        },
+        "text": {
+          "type": "string"
+        },
+        "time": {
+          "type": "object"
+        },
+        "state": {
+          "type": "object"
+        },
+        "native": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "text",
+        "time"
+      ],
+      "additionalProperties": false
+    },
+    "tool": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "tool"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "state": {
+          "type": "object"
+        },
+        "time": {
+          "type": "object"
+        },
+        "executed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "name",
+        "state",
+        "time"
+      ],
+      "additionalProperties": false
+    },
+    "text": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "text"
+        },
+        "text": {
+          "type": "string"
+        },
+        "native": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

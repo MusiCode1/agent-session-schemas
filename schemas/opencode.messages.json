@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/opencode.messages.json",
+  "title": "OpenCode message (layout before 2.x)",
+  "x-cli": "opencode.message",
+  "x-source": {
+    "agent": "OpenCode",
+    "location": "~/.local/share/opencode/opencode.db",
+    "format": "sqlite",
+    "unit": "data of table message"
+  },
+  "x-provenance": "measured",
+  "x-discriminator": "role",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/user"
+    },
+    {
+      "$ref": "#/$defs/assistant"
+    }
+  ],
+  "$defs": {
+    "user": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "const": "user"
+        },
+        "time": {
+          "type": "object"
+        },
+        "agent": {
+          "type": "string"
+        },
+        "model": {
+          "type": "object"
+        },
+        "summary": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "role",
+        "time",
+        "agent",
+        "model"
+      ],
+      "additionalProperties": false
+    },
+    "assistant": {
+      "type": "object",
+      "properties": {
+        "parentID": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string",
+          "const": "assistant"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "agent": {
+          "type": "string"
+        },
+        "path": {
+          "type": "object"
+        },
+        "cost": {
+          "type": "number"
+        },
+        "tokens": {
+          "type": "object"
+        },
+        "modelID": {
+          "type": "string"
+        },
+        "providerID": {
+          "type": "string"
+        },
+        "time": {
+          "type": "object"
+        },
+        "finish": {
+          "type": "string"
+        },
+        "error": {
+          "type": "object"
+        },
+        "summary": {
+          "type": "boolean"
+        },
+        "variant": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "parentID",
+        "mode",
+        "agent",
+        "path",
+        "cost",
+        "tokens",
+        "modelID",
+        "providerID",
+        "time"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

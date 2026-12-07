@@ -263,6 +263,32 @@ export interface ClaudeCodeBlocksFallback {
 /** Claude Code message content block (any modeled kind) */
 export type ClaudeCodeBlocks = ClaudeCodeBlocksText | ClaudeCodeBlocksToolUse | ClaudeCodeBlocksToolResult | ClaudeCodeBlocksThinking | ClaudeCodeBlocksRedactedThinking | ClaudeCodeBlocksImage | ClaudeCodeBlocksToolAddition | ClaudeCodeBlocksFallback;
 
+/** Claude Code message envelope: `user` */
+export interface ClaudeCodeMessageUser {
+  "role": "user";
+  "content": string | unknown[];
+}
+
+/** Claude Code message envelope: `assistant` */
+export interface ClaudeCodeMessageAssistant {
+  "model": string;
+  "id": string;
+  "type": string;
+  "role": "assistant";
+  "content": unknown[];
+  "container": unknown;
+  "stop_reason": string | null;
+  "stop_sequence": string | null;
+  "stop_details": Record<string, unknown> | null;
+  "usage": Record<string, unknown>;
+  "input_transformations"?: unknown[];
+  "diagnostics": Record<string, unknown> | null;
+  "context_management": unknown;
+}
+
+/** Claude Code message envelope (any modeled kind) */
+export type ClaudeCodeMessage = ClaudeCodeMessageUser | ClaudeCodeMessageAssistant;
+
 /** Claude Code session record: `user` */
 export interface ClaudeCodeRecordsUser {
   "type": "user";
@@ -499,6 +525,381 @@ export interface ClaudeCodeRecordsDerivedFrom {
 /** Claude Code session record (any modeled kind) */
 export type ClaudeCodeRecords = ClaudeCodeRecordsUser | ClaudeCodeRecordsAssistant | ClaudeCodeRecordsApiRequest | ClaudeCodeRecordsApiRequestShape | ClaudeCodeRecordsApiRequestBlob | ClaudeCodeRecordsSessionOwner | ClaudeCodeRecordsToolsUsed | ClaudeCodeRecordsDataFlowRecords | ClaudeCodeRecordsDataFlowIncomplete | ClaudeCodeRecordsPrLink | ClaudeCodeRecordsDerivedFrom;
 
+/** Claude Code token usage */
+export interface ClaudeCodeUsage {
+  "input_tokens": number;
+  "cache_creation_input_tokens": number;
+  "cache_read_input_tokens": number;
+  "output_tokens": number;
+  "output_tokens_details"?: Record<string, unknown> | null;
+  "server_tool_use"?: Record<string, unknown>;
+  "service_tier": string | null;
+  "cache_creation": Record<string, unknown>;
+  "inference_geo": string | null;
+  "iterations"?: unknown[] | null;
+  "speed": string | null;
+  "fallback_credit"?: unknown;
+}
+
+/** Codex message content block: `input_text` */
+export interface CodexBlocksInputText {
+  "type": "input_text";
+  "text": string;
+}
+
+/** Codex message content block: `output_text` */
+export interface CodexBlocksOutputText {
+  "type": "output_text";
+  "text": string;
+  "annotations"?: unknown[];
+  "logprobs"?: unknown[];
+}
+
+/** Codex message content block: `encrypted_content` */
+export interface CodexBlocksEncryptedContent {
+  "type": "encrypted_content";
+  "encrypted_content": string;
+}
+
+/** Codex message content block: `input_image` */
+export interface CodexBlocksInputImage {
+  "type": "input_image";
+  "image_url"?: string;
+  "detail"?: string;
+}
+
+/** Codex message content block (any modeled kind) */
+export type CodexBlocks = CodexBlocksInputText | CodexBlocksOutputText | CodexBlocksEncryptedContent | CodexBlocksInputImage;
+
+/** Codex event: `thread_settings_applied` */
+export interface CodexEventsThreadSettingsApplied {
+  "type": "thread_settings_applied";
+  "thread_id": string;
+  "thread_settings": Record<string, unknown>;
+}
+
+/** Codex event: `task_started` */
+export interface CodexEventsTaskStarted {
+  "type": "task_started";
+  "turn_attribution"?: Record<string, unknown>;
+  "turn_id": string;
+  "root_turn_id": string;
+  "started_at": number;
+  "model_context_window": number;
+  "collaboration_mode_kind": string;
+}
+
+/** Codex event: `item_completed` */
+export interface CodexEventsItemCompleted {
+  "type": "item_completed";
+  "thread_id": string;
+  "turn_id": string;
+  "item": Record<string, unknown>;
+  "started_at_ms": number;
+  "completed_at_ms": number;
+}
+
+/** Codex event: `token_count` */
+export interface CodexEventsTokenCount {
+  "type": "token_count";
+  "info": Record<string, unknown> | null;
+  "rate_limits": Record<string, unknown> | null;
+}
+
+/** Codex event: `task_complete` */
+export interface CodexEventsTaskComplete {
+  "type": "task_complete";
+  "root_turn_id": string;
+  "turn_id": string;
+  "last_agent_message": string | null;
+  "started_at": number;
+  "completed_at": number;
+  "duration_ms": number;
+  "time_to_first_token_ms"?: number;
+  "error"?: Record<string, unknown>;
+}
+
+/** Codex event: `turn_aborted` */
+export interface CodexEventsTurnAborted {
+  "type": "turn_aborted";
+  "root_turn_id": string;
+  "turn_id": string;
+  "reason": string;
+  "started_at": number;
+  "completed_at"?: number;
+  "duration_ms"?: number;
+}
+
+/** Codex event: `thread_goal_updated` */
+export interface CodexEventsThreadGoalUpdated {
+  "type": "thread_goal_updated";
+  "threadId"?: string;
+  "goal"?: Record<string, unknown>;
+}
+
+/** Codex event (any modeled kind) */
+export type CodexEvents = CodexEventsThreadSettingsApplied | CodexEventsTaskStarted | CodexEventsItemCompleted | CodexEventsTokenCount | CodexEventsTaskComplete | CodexEventsTurnAborted | CodexEventsThreadGoalUpdated;
+
+/** Codex completed item: `Reasoning` */
+export interface CodexItemsReasoning {
+  "type": "Reasoning";
+  "id": string;
+  "summary_text": unknown[];
+  "raw_content": unknown[];
+}
+
+/** Codex completed item: `AgentMessage` */
+export interface CodexItemsAgentMessage {
+  "type": "AgentMessage";
+  "id": string;
+  "content": unknown[];
+  "phase": string;
+  "delivery"?: string;
+  "questions"?: unknown[];
+}
+
+/** Codex completed item: `UserMessage` */
+export interface CodexItemsUserMessage {
+  "type": "UserMessage";
+  "id": string;
+  "content": unknown[];
+  "client_id"?: string;
+}
+
+/** Codex completed item: `CommandExecution` */
+export interface CodexItemsCommandExecution {
+  "type": "CommandExecution";
+  "id": string;
+  "process_id"?: string;
+  "command": unknown[];
+  "cwd": string;
+  "parsed_cmd": unknown[];
+  "source": string;
+  "status": string;
+  "aggregated_output": string;
+  "exit_code": number;
+  "duration": Record<string, unknown>;
+}
+
+/** Codex completed item: `SubAgentActivity` */
+export interface CodexItemsSubAgentActivity {
+  "type": "SubAgentActivity";
+  "model": string | null;
+  "reasoning_effort": string | null;
+  "id": string;
+  "kind": string;
+  "agent_thread_id": string;
+  "agent_path": string;
+}
+
+/** Codex completed item: `ContextCompaction` */
+export interface CodexItemsContextCompaction {
+  "type": "ContextCompaction";
+  "id": string;
+}
+
+/** Codex completed item: `McpToolCall` */
+export interface CodexItemsMcpToolCall {
+  "type": "McpToolCall";
+  "id": string;
+  "server": string;
+  "tool": string;
+  "arguments": Record<string, unknown>;
+  "status": string;
+  "result"?: Record<string, unknown>;
+  "duration": Record<string, unknown>;
+  "error"?: Record<string, unknown>;
+  "readOnlyHint"?: boolean;
+  "connectorId"?: string;
+  "linkId"?: string;
+  "appName"?: string;
+  "actionName"?: string;
+}
+
+/** Codex completed item: `Extension` */
+export interface CodexItemsExtension {
+  "type": "Extension";
+  "kind": string;
+  "id": string;
+  "query"?: string;
+  "action"?: Record<string, unknown>;
+  "results"?: unknown[] | null;
+  "durationMs"?: number;
+}
+
+/** Codex completed item: `FileChange` */
+export interface CodexItemsFileChange {
+  "type": "FileChange";
+  "id": string;
+  "changes": Record<string, unknown>;
+  "status": string;
+  "stdout": string;
+  "stderr": string;
+}
+
+/** Codex completed item: `CollabAgentToolCall` */
+export interface CodexItemsCollabAgentToolCall {
+  "type": "CollabAgentToolCall";
+  "id": string;
+  "tool": string;
+  "status": string;
+  "sender_thread_id": string;
+  "receiver_thread_ids": unknown[];
+  "receiver_agents": unknown[];
+  "agents_states": Record<string, unknown>;
+}
+
+/** Codex completed item: `ImageView` */
+export interface CodexItemsImageView {
+  "type": "ImageView";
+  "id": string;
+  "path": string;
+}
+
+/** Codex completed item: `Plan` */
+export interface CodexItemsPlan {
+  "type": "Plan";
+  "id"?: string;
+  "text"?: string;
+}
+
+/** Codex completed item (any modeled kind) */
+export type CodexItems = CodexItemsReasoning | CodexItemsAgentMessage | CodexItemsUserMessage | CodexItemsCommandExecution | CodexItemsSubAgentActivity | CodexItemsContextCompaction | CodexItemsMcpToolCall | CodexItemsExtension | CodexItemsFileChange | CodexItemsCollabAgentToolCall | CodexItemsImageView | CodexItemsPlan;
+
+/** Codex payload of single-shape lines: `session_meta` */
+export interface CodexPayloadsSessionMeta {
+  "envelope": "session_meta";
+  "creator_user_id": string;
+  "creator_account_id": string;
+  "session_id": string;
+  "id": string;
+  "parent_thread_id"?: string;
+  "timestamp": string;
+  "cwd": string;
+  "runtime_workspace_roots": unknown[];
+  "originator": string;
+  "cli_version": string;
+  "source": string | Record<string, unknown>;
+  "thread_source"?: string;
+  "model_provider": string;
+  "base_instructions": Record<string, unknown>;
+  "history_mode": string;
+  "subagent_history_start_ordinal"?: number;
+  "multi_agent_version"?: string;
+  "context_window": Record<string, unknown>;
+  "git"?: Record<string, unknown>;
+  "agent_nickname"?: string;
+  "agent_path"?: string;
+  "agent_role"?: string;
+  "forked_from_id"?: string;
+}
+
+/** Codex payload of single-shape lines: `turn_context` */
+export interface CodexPayloadsTurnContext {
+  "envelope": "turn_context";
+  "turn_id": string;
+  "root_turn_id"?: string;
+  "disabled_plugin_ids": unknown[];
+  "cwd": string;
+  "approval_policy": string | Record<string, unknown>;
+  "approvals_reviewer": string;
+  "sandbox_policy": Record<string, unknown>;
+  "permission_profile": Record<string, unknown>;
+  "file_system_sandbox_policy"?: Record<string, unknown>;
+  "model": string;
+  "comp_hash": string;
+  "collaboration_mode": Record<string, unknown>;
+  "multi_agent_version": string;
+  "realtime_active": boolean;
+  "effort"?: string;
+  "summary": string;
+  "cyber_access_program"?: string;
+  "active_permission_profile"?: Record<string, unknown>;
+}
+
+/** Codex payload of single-shape lines: `world_state` */
+export interface CodexPayloadsWorldState {
+  "envelope": "world_state";
+  "full": boolean;
+  "state": Record<string, unknown>;
+}
+
+/** Codex payload of single-shape lines: `compacted` */
+export interface CodexPayloadsCompacted {
+  "envelope": "compacted";
+  "message": string;
+  "replacement_history": unknown[];
+  "replacement_history_metadata": unknown[];
+  "retained_context": Record<string, unknown>;
+  "window_number": number;
+  "first_window_id": string;
+  "previous_window_id"?: string;
+  "window_id": string;
+  "compaction_response_id": string | null;
+  "latest_token_usage_record": Record<string, unknown> | null;
+  "resume_metadata"?: Record<string, unknown>;
+  "guardian_history"?: unknown[];
+}
+
+/** Codex payload of single-shape lines: `token_usage_record` */
+export interface CodexPayloadsTokenUsageRecord {
+  "envelope": "token_usage_record";
+  "thread_id": string;
+  "turn_id": string;
+  "session_id": string;
+  "root_turn_id": string;
+  "response_id": string;
+  "usage": Record<string, unknown>;
+  "turn_token_usage": Record<string, unknown>;
+  "thread_token_usage": Record<string, unknown>;
+}
+
+/** Codex payload of single-shape lines: `inter_agent_communication_metadata` */
+export interface CodexPayloadsInterAgentCommunicationMetadata {
+  "envelope": "inter_agent_communication_metadata";
+  "trigger_turn": boolean;
+}
+
+/** Codex payload of single-shape lines (any modeled kind) */
+export type CodexPayloads = CodexPayloadsSessionMeta | CodexPayloadsTurnContext | CodexPayloadsWorldState | CodexPayloadsCompacted | CodexPayloadsTokenUsageRecord | CodexPayloadsInterAgentCommunicationMetadata;
+
+/** Codex realtime item: `realtime_session_started` */
+export interface CodexRealtimeRealtimeSessionStarted {
+  "id": string;
+  "realtime_session_id": string;
+  "type": "realtime_session_started";
+}
+
+/** Codex realtime item: `realtime_session_closed` */
+export interface CodexRealtimeRealtimeSessionClosed {
+  "id": string;
+  "realtime_session_id": string;
+  "type": "realtime_session_closed";
+  "outcome": string;
+}
+
+/** Codex realtime item: `transcript_segment` */
+export interface CodexRealtimeTranscriptSegment {
+  "id": string;
+  "realtime_session_id": string;
+  "type": "transcript_segment";
+  "role": string;
+  "text": string;
+}
+
+/** Codex realtime item: `bem_item_promoted` */
+export interface CodexRealtimeBemItemPromoted {
+  "id"?: string;
+  "realtime_session_id"?: string;
+  "type": "bem_item_promoted";
+  "turn_id"?: string;
+  "item_id"?: string;
+  "presentation"?: Record<string, unknown>;
+}
+
+/** Codex realtime item (any modeled kind) */
+export type CodexRealtime = CodexRealtimeRealtimeSessionStarted | CodexRealtimeRealtimeSessionClosed | CodexRealtimeTranscriptSegment | CodexRealtimeBemItemPromoted;
+
 /** Codex rollout record: `session_meta` */
 export interface CodexRecordsSessionMeta {
   "type": "session_meta";
@@ -583,6 +984,103 @@ export interface CodexRecordsRealtimeItem {
 /** Codex rollout record (any modeled kind) */
 export type CodexRecords = CodexRecordsSessionMeta | CodexRecordsResponseItem | CodexRecordsTurnContext | CodexRecordsEventMsg | CodexRecordsCompacted | CodexRecordsTokenUsageRecord | CodexRecordsInterAgentCommunicationMetadata | CodexRecordsWorldState | CodexRecordsRealtimeItem;
 
+/** Codex response item: `compaction` */
+export interface CodexResponseItemsCompaction {
+  "type": "compaction";
+  "id": string;
+  "encrypted_content": string;
+  "internal_chat_message_metadata_passthrough": Record<string, unknown>;
+}
+
+/** Codex response item: `additional_tools` */
+export interface CodexResponseItemsAdditionalTools {
+  "type": "additional_tools";
+  "id": string;
+  "role": string;
+  "tools": unknown[];
+}
+
+/** Codex response item: `message` */
+export interface CodexResponseItemsMessage {
+  "type": "message";
+  "id": string;
+  "role": string;
+  "content": unknown[];
+  "internal_chat_message_metadata_passthrough": Record<string, unknown>;
+  "status"?: string;
+  "phase"?: string;
+}
+
+/** Codex response item: `reasoning` */
+export interface CodexResponseItemsReasoning {
+  "type": "reasoning";
+  "id": string;
+  "summary": unknown[];
+  "encrypted_content": string;
+  "internal_chat_message_metadata_passthrough": Record<string, unknown>;
+  "content"?: unknown;
+}
+
+/** Codex response item: `agent_message` */
+export interface CodexResponseItemsAgentMessage {
+  "type": "agent_message";
+  "id": string;
+  "author": string;
+  "recipient": string;
+  "content": unknown[];
+  "internal_chat_message_metadata_passthrough": Record<string, unknown>;
+}
+
+/** Codex response item: `custom_tool_call` */
+export interface CodexResponseItemsCustomToolCall {
+  "type": "custom_tool_call";
+  "id": string;
+  "status": string;
+  "call_id": string;
+  "name": string;
+  "input": string;
+  "internal_chat_message_metadata_passthrough": Record<string, unknown>;
+}
+
+/** Codex response item: `custom_tool_call_output` */
+export interface CodexResponseItemsCustomToolCallOutput {
+  "type": "custom_tool_call_output";
+  "id": string;
+  "call_id": string;
+  "output": string | unknown[];
+  "internal_chat_message_metadata_passthrough": Record<string, unknown>;
+}
+
+/** Codex response item: `function_call` */
+export interface CodexResponseItemsFunctionCall {
+  "type": "function_call";
+  "status": string;
+  "id": string;
+  "name": string;
+  "namespace"?: string;
+  "arguments": string;
+  "call_id": string;
+  "internal_chat_message_metadata_passthrough": Record<string, unknown>;
+}
+
+/** Codex response item: `function_call_output` */
+export interface CodexResponseItemsFunctionCallOutput {
+  "type": "function_call_output";
+  "id": string;
+  "call_id": string;
+  "output": string | unknown[];
+  "internal_chat_message_metadata_passthrough": Record<string, unknown>;
+}
+
+/** Codex response item: `configuration_update` */
+export interface CodexResponseItemsConfigurationUpdate {
+  "type": "configuration_update";
+  "reasoning": Record<string, unknown>;
+}
+
+/** Codex response item (any modeled kind) */
+export type CodexResponseItems = CodexResponseItemsCompaction | CodexResponseItemsAdditionalTools | CodexResponseItemsMessage | CodexResponseItemsReasoning | CodexResponseItemsAgentMessage | CodexResponseItemsCustomToolCall | CodexResponseItemsCustomToolCallOutput | CodexResponseItemsFunctionCall | CodexResponseItemsFunctionCallOutput | CodexResponseItemsConfigurationUpdate;
+
 /** Cursor chat store message blob: `user` */
 export interface CursorBlobsUser {
   "role": "user";
@@ -638,6 +1136,344 @@ export interface CursorMeta {
   "subagentInfo"?: Record<string, unknown>;
   "approvalMode"?: string;
   "lastUsedModel"?: string;
+}
+
+/** Cursor SDK agent store row: `agents` */
+export interface CursorSdkAgents {
+  "table": "agents";
+  "agent_id"?: string;
+  "workspace_ref"?: string | null;
+  "status"?: string | null;
+  "active_run_id"?: unknown;
+  "latest_checkpoint_ref_json"?: string | null;
+  "name"?: string | null;
+  "metadata_json"?: string | null;
+  "created_at"?: string | null;
+  "updated_at"?: string | null;
+}
+
+/** Cursor SDK agent store row: `runs` */
+export interface CursorSdkRuns {
+  "table": "runs";
+  "run_id"?: string;
+  "request_id"?: string | null;
+  "agent_id"?: string;
+  "turn_number"?: number | null;
+  "status"?: string | null;
+  "model"?: string | null;
+  "model_params_json"?: string | null;
+  "start_checkpoint_ref_json"?: string | null;
+  "latest_checkpoint_ref_json"?: string | null;
+  "error_code"?: string | null;
+  "usage_ref"?: unknown;
+  "usage_json"?: string | null;
+  "result"?: string | null;
+  "created_at"?: string | null;
+  "updated_at"?: string | null;
+  "started_at"?: string | null;
+  "finished_at"?: string | null;
+  "cancelled_at"?: unknown;
+  "expired_at"?: unknown;
+  "model_max_mode"?: unknown;
+  "result_json"?: unknown;
+}
+
+/** Cursor SDK agent store row: `run_events` */
+export interface CursorSdkRunEvents {
+  "table": "run_events";
+  "run_id"?: unknown;
+  "seq"?: unknown;
+  "offset"?: unknown;
+  "event_type"?: unknown;
+  "payload_json"?: unknown;
+  "payload_ref"?: unknown;
+  "idempotency_key"?: unknown;
+  "created_at"?: unknown;
+}
+
+/** Cursor SDK agent store row (any modeled kind) */
+export type CursorSdk = CursorSdkAgents | CursorSdkRuns | CursorSdkRunEvents;
+
+/** OpenCode 2 session message: `user` */
+export interface OpencodeEntriesUser {
+  "type": "user";
+  "text": string;
+  "time": Record<string, unknown>;
+  "files"?: unknown[];
+  "agents"?: unknown[];
+}
+
+/** OpenCode 2 session message: `assistant` */
+export interface OpencodeEntriesAssistant {
+  "type": "assistant";
+  "agent": string;
+  "model": Record<string, unknown>;
+  "content": unknown[];
+  "snapshot"?: Record<string, unknown>;
+  "finish"?: string;
+  "cost"?: number;
+  "tokens"?: Record<string, unknown>;
+  "time": Record<string, unknown>;
+  "error"?: Record<string, unknown>;
+  "rawFinish"?: string;
+  "retry"?: Record<string, unknown>;
+}
+
+/** OpenCode 2 session message: `compaction` */
+export interface OpencodeEntriesCompaction {
+  "type": "compaction";
+  "status"?: string;
+  "reason"?: string;
+  "summary"?: string;
+  "recent"?: string;
+  "time"?: Record<string, unknown>;
+}
+
+/** OpenCode 2 session message: `synthetic` */
+export interface OpencodeEntriesSynthetic {
+  "type": "synthetic";
+  "text"?: string;
+  "time"?: Record<string, unknown>;
+  "description"?: string;
+}
+
+/** OpenCode 2 session message: `model-switched` */
+export interface OpencodeEntriesModelSwitched {
+  "type": "model-switched";
+  "time"?: Record<string, unknown>;
+  "model"?: Record<string, unknown>;
+  "previous"?: Record<string, unknown>;
+}
+
+/** OpenCode 2 session message: `system` */
+export interface OpencodeEntriesSystem {
+  "type": "system";
+  "time"?: Record<string, unknown>;
+  "text"?: string;
+  "description"?: string;
+}
+
+/** OpenCode 2 session message: `idle` */
+export interface OpencodeEntriesIdle {
+  "type": "idle";
+  "time"?: Record<string, unknown>;
+  "outcome"?: string;
+  "error"?: Record<string, unknown>;
+}
+
+/** OpenCode 2 session message (any modeled kind) */
+export type OpencodeEntries = OpencodeEntriesUser | OpencodeEntriesAssistant | OpencodeEntriesCompaction | OpencodeEntriesSynthetic | OpencodeEntriesModelSwitched | OpencodeEntriesSystem | OpencodeEntriesIdle;
+
+/** OpenCode 2 assistant content block: `reasoning` */
+export interface OpencodeEntryBlocksReasoning {
+  "type": "reasoning";
+  "text": string;
+  "time": Record<string, unknown>;
+  "state"?: Record<string, unknown>;
+  "native"?: Record<string, unknown>;
+}
+
+/** OpenCode 2 assistant content block: `tool` */
+export interface OpencodeEntryBlocksTool {
+  "type": "tool";
+  "id": string;
+  "name": string;
+  "state": Record<string, unknown>;
+  "time": Record<string, unknown>;
+  "executed"?: boolean;
+}
+
+/** OpenCode 2 assistant content block: `text` */
+export interface OpencodeEntryBlocksText {
+  "type": "text";
+  "text": string;
+  "native"?: Record<string, unknown>;
+}
+
+/** OpenCode 2 assistant content block (any modeled kind) */
+export type OpencodeEntryBlocks = OpencodeEntryBlocksReasoning | OpencodeEntryBlocksTool | OpencodeEntryBlocksText;
+
+/** OpenCode 2 tool state: `completed` */
+export interface OpencodeEntryStatesCompleted {
+  "status": "completed";
+  "input": Record<string, unknown>;
+  "content": unknown[];
+  "metadata": Record<string, unknown>;
+}
+
+/** OpenCode 2 tool state: `error` */
+export interface OpencodeEntryStatesError {
+  "status": "error";
+  "input": Record<string, unknown>;
+  "error": Record<string, unknown>;
+}
+
+/** OpenCode 2 tool state (any modeled kind) */
+export type OpencodeEntryStates = OpencodeEntryStatesCompleted | OpencodeEntryStatesError;
+
+/** OpenCode message (layout before 2.x): `user` */
+export interface OpencodeMessagesUser {
+  "role": "user";
+  "time": Record<string, unknown>;
+  "agent": string;
+  "model": Record<string, unknown>;
+  "summary"?: Record<string, unknown>;
+}
+
+/** OpenCode message (layout before 2.x): `assistant` */
+export interface OpencodeMessagesAssistant {
+  "parentID": string;
+  "role": "assistant";
+  "mode": string;
+  "agent": string;
+  "path": Record<string, unknown>;
+  "cost": number;
+  "tokens": Record<string, unknown>;
+  "modelID": string;
+  "providerID": string;
+  "time": Record<string, unknown>;
+  "finish"?: string;
+  "error"?: Record<string, unknown>;
+  "summary"?: boolean;
+  "variant"?: string;
+}
+
+/** OpenCode message (layout before 2.x) (any modeled kind) */
+export type OpencodeMessages = OpencodeMessagesUser | OpencodeMessagesAssistant;
+
+/** OpenCode tool state (layout before 2.x): `completed` */
+export interface OpencodePartStatesCompleted {
+  "status": "completed";
+  "input": Record<string, unknown>;
+  "output": string;
+  "metadata": Record<string, unknown>;
+  "title": string;
+  "time": Record<string, unknown>;
+  "attachments"?: unknown[];
+}
+
+/** OpenCode tool state (layout before 2.x): `running` */
+export interface OpencodePartStatesRunning {
+  "status": "running";
+  "input"?: Record<string, unknown>;
+  "time"?: Record<string, unknown>;
+}
+
+/** OpenCode tool state (layout before 2.x): `error` */
+export interface OpencodePartStatesError {
+  "status": "error";
+  "input": Record<string, unknown>;
+  "error": string;
+  "time": Record<string, unknown>;
+}
+
+/** OpenCode tool state (layout before 2.x) (any modeled kind) */
+export type OpencodePartStates = OpencodePartStatesCompleted | OpencodePartStatesRunning | OpencodePartStatesError;
+
+/** OpenCode message part (layout before 2.x): `text` */
+export interface OpencodePartsText {
+  "type": "text";
+  "text": string;
+  "time"?: Record<string, unknown>;
+  "metadata"?: Record<string, unknown>;
+  "synthetic"?: boolean;
+}
+
+/** OpenCode message part (layout before 2.x): `step-start` */
+export interface OpencodePartsStepStart {
+  "snapshot"?: string;
+  "type": "step-start";
+}
+
+/** OpenCode message part (layout before 2.x): `reasoning` */
+export interface OpencodePartsReasoning {
+  "type": "reasoning";
+  "text": string;
+  "time": Record<string, unknown>;
+}
+
+/** OpenCode message part (layout before 2.x): `step-finish` */
+export interface OpencodePartsStepFinish {
+  "reason": string;
+  "snapshot"?: string;
+  "type": "step-finish";
+  "tokens": Record<string, unknown>;
+  "cost": number;
+}
+
+/** OpenCode message part (layout before 2.x): `tool` */
+export interface OpencodePartsTool {
+  "type": "tool";
+  "tool": string;
+  "callID": string;
+  "state": Record<string, unknown>;
+}
+
+/** OpenCode message part (layout before 2.x): `patch` */
+export interface OpencodePartsPatch {
+  "type": "patch";
+  "hash": string;
+  "files": unknown[];
+}
+
+/** OpenCode message part (layout before 2.x): `compaction` */
+export interface OpencodePartsCompaction {
+  "type": "compaction";
+  "auto"?: boolean;
+  "overflow"?: boolean;
+  "tail_start_id"?: string;
+}
+
+/** OpenCode message part (layout before 2.x): `file` */
+export interface OpencodePartsFile {
+  "type": "file";
+  "mime"?: string;
+  "filename"?: string;
+  "url"?: string;
+}
+
+/** OpenCode message part (layout before 2.x) (any modeled kind) */
+export type OpencodeParts = OpencodePartsText | OpencodePartsStepStart | OpencodePartsReasoning | OpencodePartsStepFinish | OpencodePartsTool | OpencodePartsPatch | OpencodePartsCompaction | OpencodePartsFile;
+
+/** OpenCode 2 session row */
+export interface OpencodeSessionV2 {
+  "id": string;
+  "project_id": string;
+  "workspace_id": unknown;
+  "parent_id": string | null;
+  "fork_session_id": unknown;
+  "fork_boundary": unknown;
+  "slug": string;
+  "directory": string;
+  "path": string;
+  "title": string | null;
+  "version": string;
+  "share_url": unknown;
+  "summary_additions": number | null;
+  "summary_deletions": number | null;
+  "summary_files": number | null;
+  "summary_diffs": unknown;
+  "metadata": unknown;
+  "cost": number;
+  "tokens_input": number;
+  "tokens_output": number;
+  "tokens_reasoning": number;
+  "tokens_cache_read": number;
+  "tokens_cache_write": number;
+  "revert": unknown;
+  "permission": unknown;
+  "agent": string | null;
+  "model": string | null;
+  "time_created": number;
+  "time_updated": number;
+  "time_compacting": unknown;
+  "time_archived": unknown;
+  "time_suspended": unknown;
+  "resume_attempts": number;
+  "time_idle": number | null;
+  "time_viewed": number | null;
+  "idle_outcome": string | null;
+  "time_busy": number | null;
 }
 
 /** OpenCode session row */

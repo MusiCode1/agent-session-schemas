@@ -34,6 +34,12 @@ export const claudeCodeBlocks = {
   "fallback": $.type({ "+": "reject", "type": "'fallback'", "from": "record", "to": "record" }),
 } as const;
 
+/** Claude Code message envelope (`schemas/claude-code.message.json`) */
+export const claudeCodeMessage = {
+  "user": $.type({ "+": "reject", "role": "'user'", "content": "string | unknown[]" }),
+  "assistant": $.type({ "+": "reject", "model": "string", "id": "string", "type": "string", "role": "'assistant'", "content": "unknown[]", "container": "unknown", "stop_reason": "string | null", "stop_sequence": "string | null", "stop_details": "record | null", "usage": "record", "input_transformations?": "unknown[]", "diagnostics": "record | null", "context_management": "unknown" }),
+} as const;
+
 /** Claude Code session record (`schemas/claude-code.records.json`) */
 export const claudeCodeRecords = {
   "user": $.type({ "+": "reject", "type": "'user'", "uuid": "string", "timestamp": "string", "sessionId": "string", "parentUuid?": "string | null", "isSidechain?": "boolean", "userType?": "string", "entrypoint?": "string", "cwd?": "string", "version?": "string", "gitBranch?": "string", "message?": "record", "promptId?": "string", "toolUseResult?": "record | string | unknown[]", "sourceToolAssistantUUID?": "string", "sourceToolUseID?": "string", "isMeta?": "boolean", "promptSource?": "string", "origin?": "string | record", "turnOrigin?": "string | record", "permissionMode?": "string", "toolDenialKind?": "string", "queueSkipAttachments?": "unknown", "turnCompanion?": "unknown", "classifierMetaLines?": "unknown", "advisorModel?": "unknown", "apiBlockIndex?": "number", "requestId?": "string", "effort?": "string", "perTurnEffort?": "unknown", "wireToolInputs?": "record | unknown[] | null", "slug?": "string", "agentId?": "string", "attributionAgent?": "string | record", "wireIngestContext?": "record", "attributionSkill?": "string", "attributionMcpServer?": "string", "attributionMcpTool?": "string", "mcpMeta?": "record", "isVisibleInTranscriptOnly?": "boolean", "isCompactSummary?": "boolean", "isApiErrorMessage?": "boolean", "error?": "string | record", "isAbortedMidStream?": "boolean", "supersedesUuids?": "unknown[]", "permissionDecision?": "record", "imagePasteIds?": "unknown[]", "session_id?": "string", "serverClassifierRequest?": "record | string", "serverClassifierContext?": "record | string", "turnPosition?": "number | string | record", "sandboxed?": "boolean", "dataFlowOn?": "boolean", "toolResultScreened?": "boolean", "turnAttributionKey?": "string", "forkedFrom?": "record", "rowSource?": "string", "turnPromptId?": "string", "sentAtMs?": "number", "mcpCallNotReadOnly?": "string", "summarizedTurnPromptUuids?": "unknown[]", "queueSkipSlashCommands?": "boolean", "refusedMessageId?": "string", "wakeupSource?": "string", "toolEndsTurn?": "boolean", "hookText?": "boolean", "hookTextLead?": "string", "holdsPersonsWords?": "boolean", "queueTranscriptOnly?": "boolean", "isVirtual?": "boolean", "ownNote?": "boolean", "refusalRetry?": "boolean", "joinedNoticeLengths?": "unknown[]", "joinedNoticeOwn?": "unknown[]", "joinedNoticeRunIds?": "unknown[]", "repeatsCompactSummary?": "boolean", "toolResultRemedy?": "record", "toolDenialBeforeRun?": "boolean", "retractedMessageUuids?": "unknown[]" }),
@@ -49,6 +55,64 @@ export const claudeCodeRecords = {
   "derived-from": $.type({ "+": "reject", "type": "'derived-from'", "sessionId": "string", "v": "number", "sessions": "unknown[]" }),
 } as const;
 
+/** Claude Code token usage (`schemas/claude-code.usage.json`) */
+export const claudeCodeUsage = {
+  "*": $.type({ "+": "reject", "input_tokens": "number", "cache_creation_input_tokens": "number", "cache_read_input_tokens": "number", "output_tokens": "number", "output_tokens_details?": "record | null", "server_tool_use?": "record", "service_tier": "string | null", "cache_creation": "record", "inference_geo": "string | null", "iterations?": "unknown[] | null", "speed": "string | null", "fallback_credit?": "unknown" }),
+} as const;
+
+/** Codex message content block (`schemas/codex.blocks.json`) */
+export const codexBlocks = {
+  "input_text": $.type({ "+": "reject", "type": "'input_text'", "text": "string" }),
+  "output_text": $.type({ "+": "reject", "type": "'output_text'", "text": "string", "annotations?": "unknown[]", "logprobs?": "unknown[]" }),
+  "encrypted_content": $.type({ "+": "reject", "type": "'encrypted_content'", "encrypted_content": "string" }),
+  "input_image": $.type({ "+": "reject", "type": "'input_image'", "image_url?": "string", "detail?": "string" }),
+} as const;
+
+/** Codex event (`schemas/codex.events.json`) */
+export const codexEvents = {
+  "thread_settings_applied": $.type({ "+": "reject", "type": "'thread_settings_applied'", "thread_id": "string", "thread_settings": "record" }),
+  "task_started": $.type({ "+": "reject", "type": "'task_started'", "turn_attribution?": "record", "turn_id": "string", "root_turn_id": "string", "started_at": "number", "model_context_window": "number", "collaboration_mode_kind": "string" }),
+  "item_completed": $.type({ "+": "reject", "type": "'item_completed'", "thread_id": "string", "turn_id": "string", "item": "record", "started_at_ms": "number", "completed_at_ms": "number" }),
+  "token_count": $.type({ "+": "reject", "type": "'token_count'", "info": "record | null", "rate_limits": "record | null" }),
+  "task_complete": $.type({ "+": "reject", "type": "'task_complete'", "root_turn_id": "string", "turn_id": "string", "last_agent_message": "string | null", "started_at": "number", "completed_at": "number", "duration_ms": "number", "time_to_first_token_ms?": "number", "error?": "record" }),
+  "turn_aborted": $.type({ "+": "reject", "type": "'turn_aborted'", "root_turn_id": "string", "turn_id": "string", "reason": "string", "started_at": "number", "completed_at?": "number", "duration_ms?": "number" }),
+  "thread_goal_updated": $.type({ "+": "reject", "type": "'thread_goal_updated'", "threadId?": "string", "goal?": "record" }),
+} as const;
+
+/** Codex completed item (`schemas/codex.items.json`) */
+export const codexItems = {
+  "Reasoning": $.type({ "+": "reject", "type": "'Reasoning'", "id": "string", "summary_text": "unknown[]", "raw_content": "unknown[]" }),
+  "AgentMessage": $.type({ "+": "reject", "type": "'AgentMessage'", "id": "string", "content": "unknown[]", "phase": "string", "delivery?": "string", "questions?": "unknown[]" }),
+  "UserMessage": $.type({ "+": "reject", "type": "'UserMessage'", "id": "string", "content": "unknown[]", "client_id?": "string" }),
+  "CommandExecution": $.type({ "+": "reject", "type": "'CommandExecution'", "id": "string", "process_id?": "string", "command": "unknown[]", "cwd": "string", "parsed_cmd": "unknown[]", "source": "string", "status": "string", "aggregated_output": "string", "exit_code": "number", "duration": "record" }),
+  "SubAgentActivity": $.type({ "+": "reject", "type": "'SubAgentActivity'", "model": "string | null", "reasoning_effort": "string | null", "id": "string", "kind": "string", "agent_thread_id": "string", "agent_path": "string" }),
+  "ContextCompaction": $.type({ "+": "reject", "type": "'ContextCompaction'", "id": "string" }),
+  "McpToolCall": $.type({ "+": "reject", "type": "'McpToolCall'", "id": "string", "server": "string", "tool": "string", "arguments": "record", "status": "string", "result?": "record", "duration": "record", "error?": "record", "readOnlyHint?": "boolean", "connectorId?": "string", "linkId?": "string", "appName?": "string", "actionName?": "string" }),
+  "Extension": $.type({ "+": "reject", "type": "'Extension'", "kind": "string", "id": "string", "query?": "string", "action?": "record", "results?": "unknown[] | null", "durationMs?": "number" }),
+  "FileChange": $.type({ "+": "reject", "type": "'FileChange'", "id": "string", "changes": "record", "status": "string", "stdout": "string", "stderr": "string" }),
+  "CollabAgentToolCall": $.type({ "+": "reject", "type": "'CollabAgentToolCall'", "id": "string", "tool": "string", "status": "string", "sender_thread_id": "string", "receiver_thread_ids": "unknown[]", "receiver_agents": "unknown[]", "agents_states": "record" }),
+  "ImageView": $.type({ "+": "reject", "type": "'ImageView'", "id": "string", "path": "string" }),
+  "Plan": $.type({ "+": "reject", "type": "'Plan'", "id?": "string", "text?": "string" }),
+} as const;
+
+/** Codex payload of single-shape lines (`schemas/codex.payloads.json`) */
+export const codexPayloads = {
+  "session_meta": $.type({ "+": "reject", "envelope": "'session_meta'", "creator_user_id": "string", "creator_account_id": "string", "session_id": "string", "id": "string", "parent_thread_id?": "string", "timestamp": "string", "cwd": "string", "runtime_workspace_roots": "unknown[]", "originator": "string", "cli_version": "string", "source": "string | record", "thread_source?": "string", "model_provider": "string", "base_instructions": "record", "history_mode": "string", "subagent_history_start_ordinal?": "number", "multi_agent_version?": "string", "context_window": "record", "git?": "record", "agent_nickname?": "string", "agent_path?": "string", "agent_role?": "string", "forked_from_id?": "string" }),
+  "turn_context": $.type({ "+": "reject", "envelope": "'turn_context'", "turn_id": "string", "root_turn_id?": "string", "disabled_plugin_ids": "unknown[]", "cwd": "string", "approval_policy": "string | record", "approvals_reviewer": "string", "sandbox_policy": "record", "permission_profile": "record", "file_system_sandbox_policy?": "record", "model": "string", "comp_hash": "string", "collaboration_mode": "record", "multi_agent_version": "string", "realtime_active": "boolean", "effort?": "string", "summary": "string", "cyber_access_program?": "string", "active_permission_profile?": "record" }),
+  "world_state": $.type({ "+": "reject", "envelope": "'world_state'", "full": "boolean", "state": "record" }),
+  "compacted": $.type({ "+": "reject", "envelope": "'compacted'", "message": "string", "replacement_history": "unknown[]", "replacement_history_metadata": "unknown[]", "retained_context": "record", "window_number": "number", "first_window_id": "string", "previous_window_id?": "string", "window_id": "string", "compaction_response_id": "string | null", "latest_token_usage_record": "record | null", "resume_metadata?": "record", "guardian_history?": "unknown[]" }),
+  "token_usage_record": $.type({ "+": "reject", "envelope": "'token_usage_record'", "thread_id": "string", "turn_id": "string", "session_id": "string", "root_turn_id": "string", "response_id": "string", "usage": "record", "turn_token_usage": "record", "thread_token_usage": "record" }),
+  "inter_agent_communication_metadata": $.type({ "+": "reject", "envelope": "'inter_agent_communication_metadata'", "trigger_turn": "boolean" }),
+} as const;
+
+/** Codex realtime item (`schemas/codex.realtime.json`) */
+export const codexRealtime = {
+  "realtime_session_started": $.type({ "+": "reject", "id": "string", "realtime_session_id": "string", "type": "'realtime_session_started'" }),
+  "realtime_session_closed": $.type({ "+": "reject", "id": "string", "realtime_session_id": "string", "type": "'realtime_session_closed'", "outcome": "string" }),
+  "transcript_segment": $.type({ "+": "reject", "id": "string", "realtime_session_id": "string", "type": "'transcript_segment'", "role": "string", "text": "string" }),
+  "bem_item_promoted": $.type({ "+": "reject", "id?": "string", "realtime_session_id?": "string", "type": "'bem_item_promoted'", "turn_id?": "string", "item_id?": "string", "presentation?": "record" }),
+} as const;
+
 /** Codex rollout record (`schemas/codex.records.json`) */
 export const codexRecords = {
   "session_meta": $.type({ "+": "reject", "type": "'session_meta'", "timestamp": "string", "payload": "record", "ordinal?": "number", "metadata?": "record" }),
@@ -62,6 +126,20 @@ export const codexRecords = {
   "realtime_item": $.type({ "+": "reject", "type": "'realtime_item'", "timestamp": "string", "payload": "record", "ordinal?": "number", "metadata?": "record" }),
 } as const;
 
+/** Codex response item (`schemas/codex.response-items.json`) */
+export const codexResponseItems = {
+  "compaction": $.type({ "+": "reject", "type": "'compaction'", "id": "string", "encrypted_content": "string", "internal_chat_message_metadata_passthrough": "record" }),
+  "additional_tools": $.type({ "+": "reject", "type": "'additional_tools'", "id": "string", "role": "string", "tools": "unknown[]" }),
+  "message": $.type({ "+": "reject", "type": "'message'", "id": "string", "role": "string", "content": "unknown[]", "internal_chat_message_metadata_passthrough": "record", "status?": "string", "phase?": "string" }),
+  "reasoning": $.type({ "+": "reject", "type": "'reasoning'", "id": "string", "summary": "unknown[]", "encrypted_content": "string", "internal_chat_message_metadata_passthrough": "record", "content?": "unknown" }),
+  "agent_message": $.type({ "+": "reject", "type": "'agent_message'", "id": "string", "author": "string", "recipient": "string", "content": "unknown[]", "internal_chat_message_metadata_passthrough": "record" }),
+  "custom_tool_call": $.type({ "+": "reject", "type": "'custom_tool_call'", "id": "string", "status": "string", "call_id": "string", "name": "string", "input": "string", "internal_chat_message_metadata_passthrough": "record" }),
+  "custom_tool_call_output": $.type({ "+": "reject", "type": "'custom_tool_call_output'", "id": "string", "call_id": "string", "output": "string | unknown[]", "internal_chat_message_metadata_passthrough": "record" }),
+  "function_call": $.type({ "+": "reject", "type": "'function_call'", "status": "string", "id": "string", "name": "string", "namespace?": "string", "arguments": "string", "call_id": "string", "internal_chat_message_metadata_passthrough": "record" }),
+  "function_call_output": $.type({ "+": "reject", "type": "'function_call_output'", "id": "string", "call_id": "string", "output": "string | unknown[]", "internal_chat_message_metadata_passthrough": "record" }),
+  "configuration_update": $.type({ "+": "reject", "type": "'configuration_update'", "reasoning": "record" }),
+} as const;
+
 /** Cursor chat store message blob (`schemas/cursor.blobs.json`) */
 export const cursorBlobs = {
   "user": $.type({ "+": "reject", "role": "'user'", "content": "string | unknown[]", "id?": "string", "providerOptions?": "record", "version?": "string | number", "hooks?": "unknown[] | record" }),
@@ -73,6 +151,67 @@ export const cursorBlobs = {
 /** Cursor chat store metadata (`schemas/cursor.meta.json`) */
 export const cursorMeta = {
   "*": $.type({ "+": "reject", "agentId?": "string", "latestRootBlobId?": "string", "name?": "string", "mode?": "string", "isRunEverything?": "boolean", "createdAt?": "number", "blobEncryptionKey?": "string | record", "subagentInfo?": "record", "approvalMode?": "string", "lastUsedModel?": "string" }),
+} as const;
+
+/** Cursor SDK agent store row (`schemas/cursor.sdk.json`) */
+export const cursorSdk = {
+  "agents": $.type({ "+": "reject", "table": "'agents'", "agent_id?": "string", "workspace_ref?": "string | null", "status?": "string | null", "active_run_id?": "unknown", "latest_checkpoint_ref_json?": "string | null", "name?": "string | null", "metadata_json?": "string | null", "created_at?": "string | null", "updated_at?": "string | null" }),
+  "runs": $.type({ "+": "reject", "table": "'runs'", "run_id?": "string", "request_id?": "string | null", "agent_id?": "string", "turn_number?": "number | null", "status?": "string | null", "model?": "string | null", "model_params_json?": "string | null", "start_checkpoint_ref_json?": "string | null", "latest_checkpoint_ref_json?": "string | null", "error_code?": "string | null", "usage_ref?": "unknown", "usage_json?": "string | null", "result?": "string | null", "created_at?": "string | null", "updated_at?": "string | null", "started_at?": "string | null", "finished_at?": "string | null", "cancelled_at?": "unknown", "expired_at?": "unknown", "model_max_mode?": "unknown", "result_json?": "unknown" }),
+  "run_events": $.type({ "+": "reject", "table": "'run_events'", "run_id?": "unknown", "seq?": "unknown", "offset?": "unknown", "event_type?": "unknown", "payload_json?": "unknown", "payload_ref?": "unknown", "idempotency_key?": "unknown", "created_at?": "unknown" }),
+} as const;
+
+/** OpenCode 2 session message (`schemas/opencode.entries.json`) */
+export const opencodeEntries = {
+  "user": $.type({ "+": "reject", "type": "'user'", "text": "string", "time": "record", "files?": "unknown[]", "agents?": "unknown[]" }),
+  "assistant": $.type({ "+": "reject", "type": "'assistant'", "agent": "string", "model": "record", "content": "unknown[]", "snapshot?": "record", "finish?": "string", "cost?": "number", "tokens?": "record", "time": "record", "error?": "record", "rawFinish?": "string", "retry?": "record" }),
+  "compaction": $.type({ "+": "reject", "type": "'compaction'", "status?": "string", "reason?": "string", "summary?": "string", "recent?": "string", "time?": "record" }),
+  "synthetic": $.type({ "+": "reject", "type": "'synthetic'", "text?": "string", "time?": "record", "description?": "string" }),
+  "model-switched": $.type({ "+": "reject", "type": "'model-switched'", "time?": "record", "model?": "record", "previous?": "record" }),
+  "system": $.type({ "+": "reject", "type": "'system'", "time?": "record", "text?": "string", "description?": "string" }),
+  "idle": $.type({ "+": "reject", "type": "'idle'", "time?": "record", "outcome?": "string", "error?": "record" }),
+} as const;
+
+/** OpenCode 2 assistant content block (`schemas/opencode.entry-blocks.json`) */
+export const opencodeEntryBlocks = {
+  "reasoning": $.type({ "+": "reject", "type": "'reasoning'", "text": "string", "time": "record", "state?": "record", "native?": "record" }),
+  "tool": $.type({ "+": "reject", "type": "'tool'", "id": "string", "name": "string", "state": "record", "time": "record", "executed?": "boolean" }),
+  "text": $.type({ "+": "reject", "type": "'text'", "text": "string", "native?": "record" }),
+} as const;
+
+/** OpenCode 2 tool state (`schemas/opencode.entry-states.json`) */
+export const opencodeEntryStates = {
+  "completed": $.type({ "+": "reject", "status": "'completed'", "input": "record", "content": "unknown[]", "metadata": "record" }),
+  "error": $.type({ "+": "reject", "status": "'error'", "input": "record", "error": "record" }),
+} as const;
+
+/** OpenCode message (layout before 2.x) (`schemas/opencode.messages.json`) */
+export const opencodeMessages = {
+  "user": $.type({ "+": "reject", "role": "'user'", "time": "record", "agent": "string", "model": "record", "summary?": "record" }),
+  "assistant": $.type({ "+": "reject", "parentID": "string", "role": "'assistant'", "mode": "string", "agent": "string", "path": "record", "cost": "number", "tokens": "record", "modelID": "string", "providerID": "string", "time": "record", "finish?": "string", "error?": "record", "summary?": "boolean", "variant?": "string" }),
+} as const;
+
+/** OpenCode tool state (layout before 2.x) (`schemas/opencode.part-states.json`) */
+export const opencodePartStates = {
+  "completed": $.type({ "+": "reject", "status": "'completed'", "input": "record", "output": "string", "metadata": "record", "title": "string", "time": "record", "attachments?": "unknown[]" }),
+  "running": $.type({ "+": "reject", "status": "'running'", "input?": "record", "time?": "record" }),
+  "error": $.type({ "+": "reject", "status": "'error'", "input": "record", "error": "string", "time": "record" }),
+} as const;
+
+/** OpenCode message part (layout before 2.x) (`schemas/opencode.parts.json`) */
+export const opencodeParts = {
+  "text": $.type({ "+": "reject", "type": "'text'", "text": "string", "time?": "record", "metadata?": "record", "synthetic?": "boolean" }),
+  "step-start": $.type({ "+": "reject", "snapshot?": "string", "type": "'step-start'" }),
+  "reasoning": $.type({ "+": "reject", "type": "'reasoning'", "text": "string", "time": "record" }),
+  "step-finish": $.type({ "+": "reject", "reason": "string", "snapshot?": "string", "type": "'step-finish'", "tokens": "record", "cost": "number" }),
+  "tool": $.type({ "+": "reject", "type": "'tool'", "tool": "string", "callID": "string", "state": "record" }),
+  "patch": $.type({ "+": "reject", "type": "'patch'", "hash": "string", "files": "unknown[]" }),
+  "compaction": $.type({ "+": "reject", "type": "'compaction'", "auto?": "boolean", "overflow?": "boolean", "tail_start_id?": "string" }),
+  "file": $.type({ "+": "reject", "type": "'file'", "mime?": "string", "filename?": "string", "url?": "string" }),
+} as const;
+
+/** OpenCode 2 session row (`schemas/opencode.session-v2.json`) */
+export const opencodeSessionV2 = {
+  "*": $.type({ "+": "reject", "id": "string", "project_id": "string", "workspace_id": "unknown", "parent_id": "string | null", "fork_session_id": "unknown", "fork_boundary": "unknown", "slug": "string", "directory": "string", "path": "string", "title": "string | null", "version": "string", "share_url": "unknown", "summary_additions": "number | null", "summary_deletions": "number | null", "summary_files": "number | null", "summary_diffs": "unknown", "metadata": "unknown", "cost": "number", "tokens_input": "number", "tokens_output": "number", "tokens_reasoning": "number", "tokens_cache_read": "number", "tokens_cache_write": "number", "revert": "unknown", "permission": "unknown", "agent": "string | null", "model": "string | null", "time_created": "number", "time_updated": "number", "time_compacting": "unknown", "time_archived": "unknown", "time_suspended": "unknown", "resume_attempts": "number", "time_idle": "number | null", "time_viewed": "number | null", "idle_outcome": "string | null", "time_busy": "number | null" }),
 } as const;
 
 /** OpenCode session row (`schemas/opencode.session.json`) */

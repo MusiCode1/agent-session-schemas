@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/codex.events.json",
+  "title": "Codex event",
+  "x-cli": "codex.event_msg",
+  "x-source": {
+    "agent": "Codex",
+    "location": "~/.codex/{sessions,archived_sessions}/**/rollout-*.jsonl",
+    "format": "jsonl",
+    "unit": "payload of an event_msg line"
+  },
+  "x-provenance": "measured",
+  "x-discriminator": "type",
+  "description": "item_completed carries the finished item, modeled in codex.items.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/thread_settings_applied"
+    },
+    {
+      "$ref": "#/$defs/task_started"
+    },
+    {
+      "$ref": "#/$defs/item_completed"
+    },
+    {
+      "$ref": "#/$defs/token_count"
+    },
+    {
+      "$ref": "#/$defs/task_complete"
+    },
+    {
+      "$ref": "#/$defs/turn_aborted"
+    },
+    {
+      "$ref": "#/$defs/thread_goal_updated"
+    }
+  ],
+  "$defs": {
+    "thread_settings_applied": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "thread_settings_applied"
+        },
+        "thread_id": {
+          "type": "string"
+        },
+        "thread_settings": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "thread_id",
+        "thread_settings"
+      ],
+      "additionalProperties": false
+    },
+    "task_started": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "task_started"
+        },
+        "turn_attribution": {
+          "type": "object"
+        },
+        "turn_id": {
+          "type": "string"
+        },
+        "root_turn_id": {
+          "type": "string"
+        },
+        "started_at": {
+          "type": "number"
+        },
+        "model_context_window": {
+          "type": "number"
+        },
+        "collaboration_mode_kind": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "turn_id",
+        "root_turn_id",
+        "started_at",
+        "model_context_window",
+        "collaboration_mode_kind"
+      ],
+      "additionalProperties": false
+    },
+    "item_completed": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "item_completed"
+        },
+        "thread_id": {
+          "type": "string"
+        },
+        "turn_id": {
+          "type": "string"
+        },
+        "item": {
+          "type": "object"
+        },
+        "started_at_ms": {
+          "type": "number"
+        },
+        "completed_at_ms": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "type",
+        "thread_id",
+        "turn_id",
+        "item",
+        "started_at_ms",
+        "completed_at_ms"
+      ],
+      "additionalProperties": false
+    },
+    "token_count": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "token_count"
+        },
+        "info": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "rate_limits": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "info",
+        "rate_limits"
+      ],
+      "additionalProperties": false
+    },
+    "task_complete": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "task_complete"
+        },
+        "root_turn_id": {
+          "type": "string"
+        },
+        "turn_id": {
+          "type": "string"
+        },
+        "last_agent_message": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "started_at": {
+          "type": "number"
+        },
+        "completed_at": {
+          "type": "number"
+        },
+        "duration_ms": {
+          "type": "number"
+        },
+        "time_to_first_token_ms": {
+          "type": "number"
+        },
+        "error": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "root_turn_id",
+        "turn_id",
+        "last_agent_message",
+        "started_at",
+        "completed_at",
+        "duration_ms"
+      ],
+      "additionalProperties": false
+    },
+    "turn_aborted": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "turn_aborted"
+        },
+        "root_turn_id": {
+          "type": "string"
+        },
+        "turn_id": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "started_at": {
+          "type": "number"
+        },
+        "completed_at": {
+          "type": "number"
+        },
+        "duration_ms": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "type",
+        "root_turn_id",
+        "turn_id",
+        "reason",
+        "started_at"
+      ],
+      "additionalProperties": false
+    },
+    "thread_goal_updated": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "thread_goal_updated"
+        },
+        "threadId": {
+          "type": "string"
+        },
+        "goal": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

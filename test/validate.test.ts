@@ -2,21 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { catalog, schemaFor, validateRecord } from "../src";
-
-/** Synthetic sample value for a JSON Schema property. Never taken from a real session. */
-function sample(p: { type?: string | string[]; const?: string }): unknown {
-  if (p.const !== undefined) return p.const;
-  const t = Array.isArray(p.type) ? p.type[0] : p.type;
-  switch (t) {
-    case "string": return "x";
-    case "number": return 1;
-    case "boolean": return true;
-    case "object": return {};
-    case "array": return [];
-    case "null": return null;
-    default: return "anything";
-  }
-}
+import { sample } from "./sample";
 
 const DIR = join(import.meta.dir, "..", "schemas");
 const files = readdirSync(DIR).filter((f) => f.endsWith(".json"));

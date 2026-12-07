@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/claude-code.usage.json",
+  "title": "Claude Code token usage",
+  "x-cli": "claude.usage",
+  "x-source": {
+    "agent": "Claude Code",
+    "location": "~/.claude/projects/**/*.jsonl",
+    "format": "jsonl",
+    "unit": "message.usage of an assistant record"
+  },
+  "x-provenance": "measured",
+  "type": "object",
+  "properties": {
+    "input_tokens": {
+      "type": "number"
+    },
+    "cache_creation_input_tokens": {
+      "type": "number"
+    },
+    "cache_read_input_tokens": {
+      "type": "number"
+    },
+    "output_tokens": {
+      "type": "number"
+    },
+    "output_tokens_details": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "server_tool_use": {
+      "type": "object"
+    },
+    "service_tier": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cache_creation": {
+      "type": "object"
+    },
+    "inference_geo": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "iterations": {
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "speed": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fallback_credit": {}
+  },
+  "required": [
+    "input_tokens",
+    "cache_creation_input_tokens",
+    "cache_read_input_tokens",
+    "output_tokens",
+    "service_tier",
+    "cache_creation",
+    "inference_geo",
+    "speed"
+  ],
+  "additionalProperties": false
+}

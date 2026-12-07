@@ -1,0 +1,454 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/codex.items.json",
+  "title": "Codex completed item",
+  "x-cli": "codex.item",
+  "x-source": {
+    "agent": "Codex",
+    "location": "~/.codex/{sessions,archived_sessions}/**/rollout-*.jsonl",
+    "format": "jsonl",
+    "unit": "payload.item of an item_completed event"
+  },
+  "x-provenance": "measured",
+  "x-discriminator": "type",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Reasoning"
+    },
+    {
+      "$ref": "#/$defs/AgentMessage"
+    },
+    {
+      "$ref": "#/$defs/UserMessage"
+    },
+    {
+      "$ref": "#/$defs/CommandExecution"
+    },
+    {
+      "$ref": "#/$defs/SubAgentActivity"
+    },
+    {
+      "$ref": "#/$defs/ContextCompaction"
+    },
+    {
+      "$ref": "#/$defs/McpToolCall"
+    },
+    {
+      "$ref": "#/$defs/Extension"
+    },
+    {
+      "$ref": "#/$defs/FileChange"
+    },
+    {
+      "$ref": "#/$defs/CollabAgentToolCall"
+    },
+    {
+      "$ref": "#/$defs/ImageView"
+    },
+    {
+      "$ref": "#/$defs/Plan"
+    }
+  ],
+  "$defs": {
+    "Reasoning": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "Reasoning"
+        },
+        "id": {
+          "type": "string"
+        },
+        "summary_text": {
+          "type": "array"
+        },
+        "raw_content": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "summary_text",
+        "raw_content"
+      ],
+      "additionalProperties": false
+    },
+    "AgentMessage": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "AgentMessage"
+        },
+        "id": {
+          "type": "string"
+        },
+        "content": {
+          "type": "array"
+        },
+        "phase": {
+          "type": "string"
+        },
+        "delivery": {
+          "type": "string"
+        },
+        "questions": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "content",
+        "phase"
+      ],
+      "additionalProperties": false
+    },
+    "UserMessage": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "UserMessage"
+        },
+        "id": {
+          "type": "string"
+        },
+        "content": {
+          "type": "array"
+        },
+        "client_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "CommandExecution": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "CommandExecution"
+        },
+        "id": {
+          "type": "string"
+        },
+        "process_id": {
+          "type": "string"
+        },
+        "command": {
+          "type": "array"
+        },
+        "cwd": {
+          "type": "string"
+        },
+        "parsed_cmd": {
+          "type": "array"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "aggregated_output": {
+          "type": "string"
+        },
+        "exit_code": {
+          "type": "number"
+        },
+        "duration": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "command",
+        "cwd",
+        "parsed_cmd",
+        "source",
+        "status",
+        "aggregated_output",
+        "exit_code",
+        "duration"
+      ],
+      "additionalProperties": false
+    },
+    "SubAgentActivity": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "SubAgentActivity"
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reasoning_effort": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "agent_thread_id": {
+          "type": "string"
+        },
+        "agent_path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "model",
+        "reasoning_effort",
+        "id",
+        "kind",
+        "agent_thread_id",
+        "agent_path"
+      ],
+      "additionalProperties": false
+    },
+    "ContextCompaction": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "ContextCompaction"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "McpToolCall": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "McpToolCall"
+        },
+        "id": {
+          "type": "string"
+        },
+        "server": {
+          "type": "string"
+        },
+        "tool": {
+          "type": "string"
+        },
+        "arguments": {
+          "type": "object"
+        },
+        "status": {
+          "type": "string"
+        },
+        "result": {
+          "type": "object"
+        },
+        "duration": {
+          "type": "object"
+        },
+        "error": {
+          "type": "object"
+        },
+        "readOnlyHint": {
+          "type": "boolean"
+        },
+        "connectorId": {
+          "type": "string"
+        },
+        "linkId": {
+          "type": "string"
+        },
+        "appName": {
+          "type": "string"
+        },
+        "actionName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "server",
+        "tool",
+        "arguments",
+        "status",
+        "duration"
+      ],
+      "additionalProperties": false
+    },
+    "Extension": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "Extension"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "query": {
+          "type": "string"
+        },
+        "action": {
+          "type": "object"
+        },
+        "results": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "durationMs": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "type",
+        "kind",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "FileChange": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "FileChange"
+        },
+        "id": {
+          "type": "string"
+        },
+        "changes": {
+          "type": "object"
+        },
+        "status": {
+          "type": "string"
+        },
+        "stdout": {
+          "type": "string"
+        },
+        "stderr": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "changes",
+        "status",
+        "stdout",
+        "stderr"
+      ],
+      "additionalProperties": false
+    },
+    "CollabAgentToolCall": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "CollabAgentToolCall"
+        },
+        "id": {
+          "type": "string"
+        },
+        "tool": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "sender_thread_id": {
+          "type": "string"
+        },
+        "receiver_thread_ids": {
+          "type": "array"
+        },
+        "receiver_agents": {
+          "type": "array"
+        },
+        "agents_states": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "tool",
+        "status",
+        "sender_thread_id",
+        "receiver_thread_ids",
+        "receiver_agents",
+        "agents_states"
+      ],
+      "additionalProperties": false
+    },
+    "ImageView": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "ImageView"
+        },
+        "id": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "Plan": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "Plan"
+        },
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

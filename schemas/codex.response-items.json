@@ -1,0 +1,355 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/codex.response-items.json",
+  "title": "Codex response item",
+  "x-cli": "codex.response_item",
+  "x-source": {
+    "agent": "Codex",
+    "location": "~/.codex/{sessions,archived_sessions}/**/rollout-*.jsonl",
+    "format": "jsonl",
+    "unit": "payload of a response_item line"
+  },
+  "x-provenance": "measured",
+  "x-discriminator": "type",
+  "description": "The conversation as the model sees it. agent_message is a message between agents; its content may be encrypted. compaction carries only encrypted content.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/compaction"
+    },
+    {
+      "$ref": "#/$defs/additional_tools"
+    },
+    {
+      "$ref": "#/$defs/message"
+    },
+    {
+      "$ref": "#/$defs/reasoning"
+    },
+    {
+      "$ref": "#/$defs/agent_message"
+    },
+    {
+      "$ref": "#/$defs/custom_tool_call"
+    },
+    {
+      "$ref": "#/$defs/custom_tool_call_output"
+    },
+    {
+      "$ref": "#/$defs/function_call"
+    },
+    {
+      "$ref": "#/$defs/function_call_output"
+    },
+    {
+      "$ref": "#/$defs/configuration_update"
+    }
+  ],
+  "$defs": {
+    "compaction": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "compaction"
+        },
+        "id": {
+          "type": "string"
+        },
+        "encrypted_content": {
+          "type": "string"
+        },
+        "internal_chat_message_metadata_passthrough": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "encrypted_content",
+        "internal_chat_message_metadata_passthrough"
+      ],
+      "additionalProperties": false
+    },
+    "additional_tools": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "additional_tools"
+        },
+        "id": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "tools": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "role",
+        "tools"
+      ],
+      "additionalProperties": false
+    },
+    "message": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "message"
+        },
+        "id": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "content": {
+          "type": "array"
+        },
+        "internal_chat_message_metadata_passthrough": {
+          "type": "object"
+        },
+        "status": {
+          "type": "string"
+        },
+        "phase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "role",
+        "content",
+        "internal_chat_message_metadata_passthrough"
+      ],
+      "additionalProperties": false
+    },
+    "reasoning": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "reasoning"
+        },
+        "id": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "array"
+        },
+        "encrypted_content": {
+          "type": "string"
+        },
+        "internal_chat_message_metadata_passthrough": {
+          "type": "object"
+        },
+        "content": {}
+      },
+      "required": [
+        "type",
+        "id",
+        "summary",
+        "encrypted_content",
+        "internal_chat_message_metadata_passthrough"
+      ],
+      "additionalProperties": false
+    },
+    "agent_message": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "agent_message"
+        },
+        "id": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "recipient": {
+          "type": "string"
+        },
+        "content": {
+          "type": "array"
+        },
+        "internal_chat_message_metadata_passthrough": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "author",
+        "recipient",
+        "content",
+        "internal_chat_message_metadata_passthrough"
+      ],
+      "additionalProperties": false
+    },
+    "custom_tool_call": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "custom_tool_call"
+        },
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "call_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "input": {
+          "type": "string"
+        },
+        "internal_chat_message_metadata_passthrough": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "status",
+        "call_id",
+        "name",
+        "input",
+        "internal_chat_message_metadata_passthrough"
+      ],
+      "additionalProperties": false
+    },
+    "custom_tool_call_output": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "custom_tool_call_output"
+        },
+        "id": {
+          "type": "string"
+        },
+        "call_id": {
+          "type": "string"
+        },
+        "output": {
+          "type": [
+            "string",
+            "array"
+          ]
+        },
+        "internal_chat_message_metadata_passthrough": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "call_id",
+        "output",
+        "internal_chat_message_metadata_passthrough"
+      ],
+      "additionalProperties": false
+    },
+    "function_call": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "function_call"
+        },
+        "status": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "arguments": {
+          "type": "string"
+        },
+        "call_id": {
+          "type": "string"
+        },
+        "internal_chat_message_metadata_passthrough": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "status",
+        "id",
+        "name",
+        "arguments",
+        "call_id",
+        "internal_chat_message_metadata_passthrough"
+      ],
+      "additionalProperties": false
+    },
+    "function_call_output": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "function_call_output"
+        },
+        "id": {
+          "type": "string"
+        },
+        "call_id": {
+          "type": "string"
+        },
+        "output": {
+          "type": [
+            "string",
+            "array"
+          ]
+        },
+        "internal_chat_message_metadata_passthrough": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "call_id",
+        "output",
+        "internal_chat_message_metadata_passthrough"
+      ],
+      "additionalProperties": false
+    },
+    "configuration_update": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "configuration_update"
+        },
+        "reasoning": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "reasoning"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

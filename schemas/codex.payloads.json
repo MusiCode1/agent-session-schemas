@@ -1,0 +1,366 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/codex.payloads.json",
+  "title": "Codex payload of single-shape lines",
+  "x-cli": "codex.payload",
+  "x-source": {
+    "agent": "Codex",
+    "location": "~/.codex/{sessions,archived_sessions}/**/rollout-*.jsonl",
+    "format": "jsonl",
+    "unit": "payload of the remaining line types, joined with the line's type under the key envelope"
+  },
+  "x-provenance": "measured",
+  "x-discriminator": "envelope",
+  "description": "These payloads have no type of their own, so envelope (the type of the line) selects the shape. The key is added by the checker and is not in the file.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/session_meta"
+    },
+    {
+      "$ref": "#/$defs/turn_context"
+    },
+    {
+      "$ref": "#/$defs/world_state"
+    },
+    {
+      "$ref": "#/$defs/compacted"
+    },
+    {
+      "$ref": "#/$defs/token_usage_record"
+    },
+    {
+      "$ref": "#/$defs/inter_agent_communication_metadata"
+    }
+  ],
+  "$defs": {
+    "session_meta": {
+      "type": "object",
+      "properties": {
+        "envelope": {
+          "type": "string",
+          "const": "session_meta"
+        },
+        "creator_user_id": {
+          "type": "string"
+        },
+        "creator_account_id": {
+          "type": "string"
+        },
+        "session_id": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "parent_thread_id": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "cwd": {
+          "type": "string"
+        },
+        "runtime_workspace_roots": {
+          "type": "array"
+        },
+        "originator": {
+          "type": "string"
+        },
+        "cli_version": {
+          "type": "string"
+        },
+        "source": {
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "thread_source": {
+          "type": "string"
+        },
+        "model_provider": {
+          "type": "string"
+        },
+        "base_instructions": {
+          "type": "object"
+        },
+        "history_mode": {
+          "type": "string"
+        },
+        "subagent_history_start_ordinal": {
+          "type": "number"
+        },
+        "multi_agent_version": {
+          "type": "string"
+        },
+        "context_window": {
+          "type": "object"
+        },
+        "git": {
+          "type": "object"
+        },
+        "agent_nickname": {
+          "type": "string"
+        },
+        "agent_path": {
+          "type": "string"
+        },
+        "agent_role": {
+          "type": "string"
+        },
+        "forked_from_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "envelope",
+        "creator_user_id",
+        "creator_account_id",
+        "session_id",
+        "id",
+        "timestamp",
+        "cwd",
+        "runtime_workspace_roots",
+        "originator",
+        "cli_version",
+        "source",
+        "model_provider",
+        "base_instructions",
+        "history_mode",
+        "context_window"
+      ],
+      "additionalProperties": false
+    },
+    "turn_context": {
+      "type": "object",
+      "properties": {
+        "envelope": {
+          "type": "string",
+          "const": "turn_context"
+        },
+        "turn_id": {
+          "type": "string"
+        },
+        "root_turn_id": {
+          "type": "string"
+        },
+        "disabled_plugin_ids": {
+          "type": "array"
+        },
+        "cwd": {
+          "type": "string"
+        },
+        "approval_policy": {
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "approvals_reviewer": {
+          "type": "string"
+        },
+        "sandbox_policy": {
+          "type": "object"
+        },
+        "permission_profile": {
+          "type": "object"
+        },
+        "file_system_sandbox_policy": {
+          "type": "object"
+        },
+        "model": {
+          "type": "string"
+        },
+        "comp_hash": {
+          "type": "string"
+        },
+        "collaboration_mode": {
+          "type": "object"
+        },
+        "multi_agent_version": {
+          "type": "string"
+        },
+        "realtime_active": {
+          "type": "boolean"
+        },
+        "effort": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "cyber_access_program": {
+          "type": "string"
+        },
+        "active_permission_profile": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "envelope",
+        "turn_id",
+        "disabled_plugin_ids",
+        "cwd",
+        "approval_policy",
+        "approvals_reviewer",
+        "sandbox_policy",
+        "permission_profile",
+        "model",
+        "comp_hash",
+        "collaboration_mode",
+        "multi_agent_version",
+        "realtime_active",
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    "world_state": {
+      "type": "object",
+      "properties": {
+        "envelope": {
+          "type": "string",
+          "const": "world_state"
+        },
+        "full": {
+          "type": "boolean"
+        },
+        "state": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "envelope",
+        "full",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "compacted": {
+      "type": "object",
+      "properties": {
+        "envelope": {
+          "type": "string",
+          "const": "compacted"
+        },
+        "message": {
+          "type": "string"
+        },
+        "replacement_history": {
+          "type": "array"
+        },
+        "replacement_history_metadata": {
+          "type": "array"
+        },
+        "retained_context": {
+          "type": "object"
+        },
+        "window_number": {
+          "type": "number"
+        },
+        "first_window_id": {
+          "type": "string"
+        },
+        "previous_window_id": {
+          "type": "string"
+        },
+        "window_id": {
+          "type": "string"
+        },
+        "compaction_response_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "latest_token_usage_record": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "resume_metadata": {
+          "type": "object"
+        },
+        "guardian_history": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "envelope",
+        "message",
+        "replacement_history",
+        "replacement_history_metadata",
+        "retained_context",
+        "window_number",
+        "first_window_id",
+        "window_id",
+        "compaction_response_id",
+        "latest_token_usage_record"
+      ],
+      "additionalProperties": false
+    },
+    "token_usage_record": {
+      "type": "object",
+      "properties": {
+        "envelope": {
+          "type": "string",
+          "const": "token_usage_record"
+        },
+        "thread_id": {
+          "type": "string"
+        },
+        "turn_id": {
+          "type": "string"
+        },
+        "session_id": {
+          "type": "string"
+        },
+        "root_turn_id": {
+          "type": "string"
+        },
+        "response_id": {
+          "type": "string"
+        },
+        "usage": {
+          "type": "object"
+        },
+        "turn_token_usage": {
+          "type": "object"
+        },
+        "thread_token_usage": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "envelope",
+        "thread_id",
+        "turn_id",
+        "session_id",
+        "root_turn_id",
+        "response_id",
+        "usage",
+        "turn_token_usage",
+        "thread_token_usage"
+      ],
+      "additionalProperties": false
+    },
+    "inter_agent_communication_metadata": {
+      "type": "object",
+      "properties": {
+        "envelope": {
+          "type": "string",
+          "const": "inter_agent_communication_metadata"
+        },
+        "trigger_turn": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "envelope",
+        "trigger_turn"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

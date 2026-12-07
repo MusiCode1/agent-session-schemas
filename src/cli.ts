@@ -28,6 +28,7 @@ function fail(msg: string): never {
 function print(r: CheckReport) {
   console.log(`Checked ${r.totalRecords} records` + (r.nonMessageBlobs ? ` (${r.nonMessageBlobs} non-message JSON blobs skipped)` : ""));
   for (const [cli, n] of Object.entries(r.records).sort((a, b) => b[1] - a[1])) console.log(`  ${cli.padEnd(20)} ${n}`);
+  for (const u of r.unreadable) console.log(`  unreadable ${u.source} ${u.kind}: ${u.count}${u.error ? ` (${u.error})` : ""}`);
   if (!r.violations.length) { console.log("\nNo violations: the schemas match every record."); return; }
   console.log(`\n${r.violations.length} kinds of violation:\n`);
   for (const v of [...r.violations].sort((a, b) => b.count - a.count)) {
@@ -46,7 +47,8 @@ if (cmd === "check") {
   const dir = arg("state-dir") ?? fail("drift needs --state-dir DIR");
   const r = checkCorpus({ home: arg("home"), only, examples: 2 });
   const d = recordDrift(r, dir);
-  console.log(`Checked ${r.totalRecords} records. Open: ${d.open.length}. New: ${d.added.length}. Gone: ${d.removed.length}. See ${dir}/drift.md`);
+  console.log(`Checked ${r.totalRecords} records. Open: ${d.open.length}. New: ${d.added.length}. Gone: ${d.removed.length}. ` +
+    `No longer written: ${d.missing.length}. Unreadable: ${r.unreadable.reduce((n, u) => n + u.count, 0)}. See ${dir}/drift.md`);
 } else {
   fail("usage: agent-session-schemas check|drift [options]  (see src/cli.ts)");
 }

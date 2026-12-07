@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/opencode.session-v2.json",
+  "title": "OpenCode 2 session row",
+  "x-cli": "opencode.session_v2",
+  "x-source": {
+    "agent": "OpenCode",
+    "location": "~/.local/share/opencode/opencode.db",
+    "format": "sqlite",
+    "unit": "one row of table session_v2"
+  },
+  "x-provenance": "measured",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "workspace_id": {},
+    "parent_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fork_session_id": {},
+    "fork_boundary": {},
+    "slug": {
+      "type": "string"
+    },
+    "directory": {
+      "type": "string"
+    },
+    "path": {
+      "type": "string"
+    },
+    "title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version": {
+      "type": "string"
+    },
+    "share_url": {},
+    "summary_additions": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "summary_deletions": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "summary_files": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "summary_diffs": {},
+    "metadata": {},
+    "cost": {
+      "type": "number"
+    },
+    "tokens_input": {
+      "type": "number"
+    },
+    "tokens_output": {
+      "type": "number"
+    },
+    "tokens_reasoning": {
+      "type": "number"
+    },
+    "tokens_cache_read": {
+      "type": "number"
+    },
+    "tokens_cache_write": {
+      "type": "number"
+    },
+    "revert": {},
+    "permission": {},
+    "agent": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "time_created": {
+      "type": "number"
+    },
+    "time_updated": {
+      "type": "number"
+    },
+    "time_compacting": {},
+    "time_archived": {},
+    "time_suspended": {},
+    "resume_attempts": {
+      "type": "number"
+    },
+    "time_idle": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "time_viewed": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "idle_outcome": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "time_busy": {
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "project_id",
+    "workspace_id",
+    "parent_id",
+    "fork_session_id",
+    "fork_boundary",
+    "slug",
+    "directory",
+    "path",
+    "title",
+    "version",
+    "share_url",
+    "summary_additions",
+    "summary_deletions",
+    "summary_files",
+    "summary_diffs",
+    "metadata",
+    "cost",
+    "tokens_input",
+    "tokens_output",
+    "tokens_reasoning",
+    "tokens_cache_read",
+    "tokens_cache_write",
+    "revert",
+    "permission",
+    "agent",
+    "model",
+    "time_created",
+    "time_updated",
+    "time_compacting",
+    "time_archived",
+    "time_suspended",
+    "resume_attempts",
+    "time_idle",
+    "time_viewed",
+    "idle_outcome",
+    "time_busy"
+  ],
+  "additionalProperties": false
+}

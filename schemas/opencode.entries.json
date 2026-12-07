@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/opencode.entries.json",
+  "title": "OpenCode 2 session message",
+  "x-cli": "opencode.entry",
+  "x-source": {
+    "agent": "OpenCode",
+    "location": "~/.local/share/opencode/opencode.db",
+    "format": "sqlite",
+    "unit": "data of table session_message, joined with the row's type column"
+  },
+  "x-provenance": "measured",
+  "x-discriminator": "type",
+  "description": "OpenCode 2 keeps one row per message and puts the parts inside data.content. The type key comes from the column, not from data.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/user"
+    },
+    {
+      "$ref": "#/$defs/assistant"
+    },
+    {
+      "$ref": "#/$defs/compaction"
+    },
+    {
+      "$ref": "#/$defs/synthetic"
+    },
+    {
+      "$ref": "#/$defs/model-switched"
+    },
+    {
+      "$ref": "#/$defs/system"
+    },
+    {
+      "$ref": "#/$defs/idle"
+    }
+  ],
+  "$defs": {
+    "user": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "user"
+        },
+        "text": {
+          "type": "string"
+        },
+        "time": {
+          "type": "object"
+        },
+        "files": {
+          "type": "array"
+        },
+        "agents": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "text",
+        "time"
+      ],
+      "additionalProperties": false
+    },
+    "assistant": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "assistant"
+        },
+        "agent": {
+          "type": "string"
+        },
+        "model": {
+          "type": "object"
+        },
+        "content": {
+          "type": "array"
+        },
+        "snapshot": {
+          "type": "object"
+        },
+        "finish": {
+          "type": "string"
+        },
+        "cost": {
+          "type": "number"
+        },
+        "tokens": {
+          "type": "object"
+        },
+        "time": {
+          "type": "object"
+        },
+        "error": {
+          "type": "object"
+        },
+        "rawFinish": {
+          "type": "string"
+        },
+        "retry": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "agent",
+        "model",
+        "content",
+        "time"
+      ],
+      "additionalProperties": false
+    },
+    "compaction": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "compaction"
+        },
+        "status": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "recent": {
+          "type": "string"
+        },
+        "time": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "synthetic": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "synthetic"
+        },
+        "text": {
+          "type": "string"
+        },
+        "time": {
+          "type": "object"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "model-switched": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "model-switched"
+        },
+        "time": {
+          "type": "object"
+        },
+        "model": {
+          "type": "object"
+        },
+        "previous": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "system": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "system"
+        },
+        "time": {
+          "type": "object"
+        },
+        "text": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "idle": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "idle"
+        },
+        "time": {
+          "type": "object"
+        },
+        "outcome": {
+          "type": "string"
+        },
+        "error": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

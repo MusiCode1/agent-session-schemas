@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/claude-code.message.json",
+  "title": "Claude Code message envelope",
+  "x-cli": "claude.message",
+  "x-source": {
+    "agent": "Claude Code",
+    "location": "~/.claude/projects/**/*.jsonl",
+    "format": "jsonl",
+    "unit": "message of a user or assistant record"
+  },
+  "x-provenance": "measured",
+  "x-discriminator": "role",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/user"
+    },
+    {
+      "$ref": "#/$defs/assistant"
+    }
+  ],
+  "$defs": {
+    "user": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "const": "user"
+        },
+        "content": {
+          "type": [
+            "string",
+            "array"
+          ]
+        }
+      },
+      "required": [
+        "role",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "assistant": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string",
+          "const": "assistant"
+        },
+        "content": {
+          "type": "array"
+        },
+        "container": {},
+        "stop_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stop_sequence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stop_details": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "usage": {
+          "type": "object"
+        },
+        "input_transformations": {
+          "type": "array"
+        },
+        "diagnostics": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "context_management": {}
+      },
+      "required": [
+        "role",
+        "model",
+        "id",
+        "type",
+        "content",
+        "container",
+        "stop_reason",
+        "stop_sequence",
+        "stop_details",
+        "usage",
+        "diagnostics",
+        "context_management"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

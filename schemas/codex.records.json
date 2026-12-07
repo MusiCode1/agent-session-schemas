@@ -285,5 +285,5 @@
       "additionalProperties": false
     }
   },
-  "description": "Every line is {timestamp, type, payload} plus optional ordinal/metadata. The payload shape depends on type (and payload.type) and is not modeled here yet. token_usage_record is where Codex writes token usage. realtime_item is where Codex writes a voice conversation, one transcript_segment payload per utterance."
+  "description": "Every line is {timestamp, type, payload} plus optional ordinal/metadata. The payload is modeled in codex.response-items, codex.events, codex.realtime and codex.payloads. token_usage_record is where Codex writes token usage. realtime_item is where Codex writes a voice conversation, one transcript_segment payload per utterance."
 }

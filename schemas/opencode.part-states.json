@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/opencode.part-states.json",
+  "title": "OpenCode tool state (layout before 2.x)",
+  "x-cli": "opencode.part.state",
+  "x-source": {
+    "agent": "OpenCode",
+    "location": "~/.local/share/opencode/opencode.db",
+    "format": "sqlite",
+    "unit": "state of a tool part"
+  },
+  "x-provenance": "measured",
+  "x-discriminator": "status",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/completed"
+    },
+    {
+      "$ref": "#/$defs/running"
+    },
+    {
+      "$ref": "#/$defs/error"
+    }
+  ],
+  "$defs": {
+    "completed": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "completed"
+        },
+        "input": {
+          "type": "object"
+        },
+        "output": {
+          "type": "string"
+        },
+        "metadata": {
+          "type": "object"
+        },
+        "title": {
+          "type": "string"
+        },
+        "time": {
+          "type": "object"
+        },
+        "attachments": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "input",
+        "output",
+        "metadata",
+        "title",
+        "time"
+      ],
+      "additionalProperties": false
+    },
+    "running": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "running"
+        },
+        "input": {
+          "type": "object"
+        },
+        "time": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "error"
+        },
+        "input": {
+          "type": "object"
+        },
+        "error": {
+          "type": "string"
+        },
+        "time": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "status",
+        "input",
+        "error",
+        "time"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

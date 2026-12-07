@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/cursor.sdk.json",
+  "title": "Cursor SDK agent store row",
+  "x-cli": "cursor.sdk",
+  "x-source": {
+    "agent": "Cursor SDK",
+    "location": "~/.cursor/projects/*/sdk-agent-store/*/index.db",
+    "format": "sqlite",
+    "unit": "one row of table agents, runs or run_events, joined with the table name"
+  },
+  "x-provenance": "measured",
+  "x-discriminator": "table",
+  "description": "The table key is added by the checker. run_events was empty when measured, so its columns carry no types. agents.metadata_json can hold an encryption key.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/agents"
+    },
+    {
+      "$ref": "#/$defs/runs"
+    },
+    {
+      "$ref": "#/$defs/run_events"
+    }
+  ],
+  "$defs": {
+    "agents": {
+      "type": "object",
+      "properties": {
+        "table": {
+          "type": "string",
+          "const": "agents"
+        },
+        "agent_id": {
+          "type": "string"
+        },
+        "workspace_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "active_run_id": {},
+        "latest_checkpoint_ref_json": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metadata_json": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "created_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "updated_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "table"
+      ],
+      "additionalProperties": false
+    },
+    "runs": {
+      "type": "object",
+      "properties": {
+        "table": {
+          "type": "string",
+          "const": "runs"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "request_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "agent_id": {
+          "type": "string"
+        },
+        "turn_number": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_params_json": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "start_checkpoint_ref_json": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "latest_checkpoint_ref_json": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "error_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "usage_ref": {},
+        "usage_json": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "result": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "created_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "updated_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "started_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finished_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cancelled_at": {},
+        "expired_at": {},
+        "model_max_mode": {},
+        "result_json": {}
+      },
+      "required": [
+        "table"
+      ],
+      "additionalProperties": false
+    },
+    "run_events": {
+      "type": "object",
+      "properties": {
+        "table": {
+          "type": "string",
+          "const": "run_events"
+        },
+        "run_id": {},
+        "seq": {},
+        "offset": {},
+        "event_type": {},
+        "payload_json": {},
+        "payload_ref": {},
+        "idempotency_key": {},
+        "created_at": {}
+      },
+      "required": [
+        "table"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

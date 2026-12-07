@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/opencode.entry-states.json",
+  "title": "OpenCode 2 tool state",
+  "x-cli": "opencode.entry.state",
+  "x-source": {
+    "agent": "OpenCode",
+    "location": "~/.local/share/opencode/opencode.db",
+    "format": "sqlite",
+    "unit": "state of a tool block"
+  },
+  "x-provenance": "measured",
+  "x-discriminator": "status",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/completed"
+    },
+    {
+      "$ref": "#/$defs/error"
+    }
+  ],
+  "$defs": {
+    "completed": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "completed"
+        },
+        "input": {
+          "type": "object"
+        },
+        "content": {
+          "type": "array"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "status",
+        "input",
+        "content",
+        "metadata"
+      ],
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "error"
+        },
+        "input": {
+          "type": "object"
+        },
+        "error": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "status",
+        "input",
+        "error"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

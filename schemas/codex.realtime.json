@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/codex.realtime.json",
+  "title": "Codex realtime item",
+  "x-cli": "codex.realtime_item",
+  "x-source": {
+    "agent": "Codex",
+    "location": "~/.codex/{sessions,archived_sessions}/**/rollout-*.jsonl",
+    "format": "jsonl",
+    "unit": "payload of a realtime_item line"
+  },
+  "x-provenance": "measured",
+  "x-discriminator": "type",
+  "description": "A voice conversation: one transcript_segment per utterance.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/realtime_session_started"
+    },
+    {
+      "$ref": "#/$defs/realtime_session_closed"
+    },
+    {
+      "$ref": "#/$defs/transcript_segment"
+    },
+    {
+      "$ref": "#/$defs/bem_item_promoted"
+    }
+  ],
+  "$defs": {
+    "realtime_session_started": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "realtime_session_id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "const": "realtime_session_started"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "realtime_session_id"
+      ],
+      "additionalProperties": false
+    },
+    "realtime_session_closed": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "realtime_session_id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "const": "realtime_session_closed"
+        },
+        "outcome": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "realtime_session_id",
+        "outcome"
+      ],
+      "additionalProperties": false
+    },
+    "transcript_segment": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "realtime_session_id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "const": "transcript_segment"
+        },
+        "role": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "realtime_session_id",
+        "role",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "bem_item_promoted": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "realtime_session_id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "const": "bem_item_promoted"
+        },
+        "turn_id": {
+          "type": "string"
+        },
+        "item_id": {
+          "type": "string"
+        },
+        "presentation": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

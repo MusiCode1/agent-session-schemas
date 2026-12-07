@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/opencode.parts.json",
+  "title": "OpenCode message part (layout before 2.x)",
+  "x-cli": "opencode.part",
+  "x-source": {
+    "agent": "OpenCode",
+    "location": "~/.local/share/opencode/opencode.db",
+    "format": "sqlite",
+    "unit": "data of table part"
+  },
+  "x-provenance": "measured",
+  "x-discriminator": "type",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/text"
+    },
+    {
+      "$ref": "#/$defs/step-start"
+    },
+    {
+      "$ref": "#/$defs/reasoning"
+    },
+    {
+      "$ref": "#/$defs/step-finish"
+    },
+    {
+      "$ref": "#/$defs/tool"
+    },
+    {
+      "$ref": "#/$defs/patch"
+    },
+    {
+      "$ref": "#/$defs/compaction"
+    },
+    {
+      "$ref": "#/$defs/file"
+    }
+  ],
+  "$defs": {
+    "text": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "text"
+        },
+        "text": {
+          "type": "string"
+        },
+        "time": {
+          "type": "object"
+        },
+        "metadata": {
+          "type": "object"
+        },
+        "synthetic": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "step-start": {
+      "type": "object",
+      "properties": {
+        "snapshot": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "const": "step-start"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "reasoning": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "reasoning"
+        },
+        "text": {
+          "type": "string"
+        },
+        "time": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "text",
+        "time"
+      ],
+      "additionalProperties": false
+    },
+    "step-finish": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string"
+        },
+        "snapshot": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "const": "step-finish"
+        },
+        "tokens": {
+          "type": "object"
+        },
+        "cost": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "type",
+        "reason",
+        "tokens",
+        "cost"
+      ],
+      "additionalProperties": false
+    },
+    "tool": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "tool"
+        },
+        "tool": {
+          "type": "string"
+        },
+        "callID": {
+          "type": "string"
+        },
+        "state": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "tool",
+        "callID",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "patch": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "patch"
+        },
+        "hash": {
+          "type": "string"
+        },
+        "files": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "hash",
+        "files"
+      ],
+      "additionalProperties": false
+    },
+    "compaction": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "compaction"
+        },
+        "auto": {
+          "type": "boolean"
+        },
+        "overflow": {
+          "type": "boolean"
+        },
+        "tail_start_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "file": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "file"
+        },
+        "mime": {
+          "type": "string"
+        },
+        "filename": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
