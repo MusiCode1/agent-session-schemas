@@ -27,6 +27,22 @@ beforeAll(() => {
     { type: "brand_new_kind", timestamp: "t", payload: {} },
   ].map((o) => JSON.stringify(o)).join("\n"));
 
+  const archived = join(home, ".codex", "archived_sessions");
+  mkdirSync(archived, { recursive: true });
+  writeFileSync(join(archived, "rollout-y.jsonl"), JSON.stringify({ type: "realtime_item", timestamp: "t", payload: {} }));
+
+  for (const root of [join(home, ".gemini", "antigravity-cli"), join(home, ".t3", "userdata", "providers", "antigravity", "i", "antigravity-acp")]) {
+    const logs = join(root, "brain", "c", ".system_generated", "logs");
+    mkdirSync(join(logs, "chunks"), { recursive: true });
+    const base = { source: "MODEL", status: "DONE", created_at: "t" };
+    const lines = [
+      { ...base, step_index: 1, type: "PLANNER_RESPONSE", content: "hi", tool_calls: [] },
+      { ...base, step_index: 2, type: "VIEW_FILE", surprise: 1 },
+    ].map((o) => JSON.stringify(o)).join("\n");
+    // The other copies of the same steps must not be counted again.
+    for (const f of ["transcript_full.jsonl", "transcript.jsonl", "chunks/0.jsonl"]) writeFileSync(join(logs, f), lines);
+  }
+
   const cur = join(home, ".cursor", "chats", "h", "a");
   mkdirSync(cur, { recursive: true });
   const db = new Database(join(cur, "store.db"));
@@ -53,13 +69,14 @@ afterAll(() => {
 describe("checkCorpus", () => {
   test("walks every source and reports only names, types and counts", () => {
     const r = checkCorpus({ home });
-    expect(r.records).toEqual({ "claude": 3, "claude.block": 2, "codex": 3, "cursor.meta": 1, "cursor.blob": 1, "opencode.session": 1 });
+    expect(r.records).toEqual({ "claude": 3, "claude.block": 2, "codex": 4, "antigravity": 4, "cursor.meta": 1, "cursor.blob": 1, "opencode.session": 1 });
     expect(r.nonMessageBlobs).toBe(1);
     const got = r.violations.map((v) => `${v.cli}|${v.record}|${v.field}|${v.kind}|${v.count}|${v.versions.join(",")}`);
     expect(got).toEqual([
       "claude|assistant|newField|unknown-field|1|9.9.9",
       "claude.block|text|extra|unknown-field|1|9.9.9",
       "codex|brand_new_kind|type|unknown-record|1|0.1.0",
+      "antigravity|VIEW_FILE|surprise|unknown-field|2|",
     ]);
     expect(JSON.stringify(r)).not.toContain("hi");
   });
@@ -73,15 +90,15 @@ describe("checkCorpus", () => {
 describe("recordDrift", () => {
   test("records appearance once and disappearance later", () => {
     const first = recordDrift(checkCorpus({ home }), state, new Date("2026-01-01T00:00:00Z"));
-    expect(first.added.length).toBe(3);
+    expect(first.added.length).toBe(4);
     const again = recordDrift(checkCorpus({ home }), state, new Date("2026-01-02T00:00:00Z"));
     expect(again.added.length).toBe(0);
     expect(again.open.every((v) => v.firstSeen === "2026-01-01" && v.lastSeen === "2026-01-02")).toBe(true);
 
     const gone = recordDrift({ totalRecords: 0, records: {}, nonMessageBlobs: 0, violations: [] }, state, new Date("2026-01-03T00:00:00Z"));
-    expect(gone.removed.length).toBe(3);
+    expect(gone.removed.length).toBe(4);
     const events = readFileSync(join(state, "events.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
-    expect(events.map((e) => e.event)).toEqual(["appeared", "appeared", "appeared", "gone", "gone", "gone"]);
+    expect(events.map((e) => e.event)).toEqual(["appeared", "appeared", "appeared", "appeared", "gone", "gone", "gone", "gone"]);
     expect(events.some((e) => "examples" in e)).toBe(false);
     expect(readFileSync(join(state, "drift.md"), "utf8")).toContain("Gone this run");
   });

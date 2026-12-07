@@ -4,6 +4,32 @@ import * as v from "./validators";
 
 export const catalog: readonly CatalogEntry[] = [
   {
+    id: "antigravity.steps",
+    cli: "antigravity",
+    title: "Antigravity transcript step",
+    discriminator: "type",
+    knownUnmodeled: [],
+    records: {
+      "USER_INPUT": { validator: v.antigravitySteps["USER_INPUT"], required: ["type","step_index","source","status","created_at"], declared: ["type","step_index","source","status","created_at","content","truncated_fields"] },
+      "PLANNER_RESPONSE": { validator: v.antigravitySteps["PLANNER_RESPONSE"], required: ["type","step_index","source","status","created_at"], declared: ["type","step_index","source","status","created_at","content","thinking","tool_calls","model","input_tokens","output_tokens","cache_read_tokens","truncated_fields"] },
+      "GENERIC": { validator: v.antigravitySteps["GENERIC"], required: ["type","step_index","source","status","created_at"], declared: ["type","step_index","source","status","created_at","content","media","error","truncated_fields"] },
+      "RUN_COMMAND": { validator: v.antigravitySteps["RUN_COMMAND"], required: ["type","step_index","source","status","created_at"], declared: ["type","step_index","source","status","created_at","content","exit_code","truncated_fields"] },
+      "VIEW_FILE": { validator: v.antigravitySteps["VIEW_FILE"], required: ["type","step_index","source","status","created_at"], declared: ["type","step_index","source","status","created_at","content","truncated_fields"] },
+      "LIST_DIRECTORY": { validator: v.antigravitySteps["LIST_DIRECTORY"], required: ["type","step_index","source","status","created_at"], declared: ["type","step_index","source","status","created_at","content","truncated_fields"] },
+      "GREP_SEARCH": { validator: v.antigravitySteps["GREP_SEARCH"], required: ["type","step_index","source","status","created_at"], declared: ["type","step_index","source","status","created_at","content","truncated_fields"] },
+      "FIND": { validator: v.antigravitySteps["FIND"], required: ["type","step_index","source","status","created_at"], declared: ["type","step_index","source","status","created_at","content","truncated_fields"] },
+      "SEARCH_WEB": { validator: v.antigravitySteps["SEARCH_WEB"], required: ["type","step_index","source","status","created_at"], declared: ["type","step_index","source","status","created_at","content","truncated_fields"] },
+      "CODE_ACTION": { validator: v.antigravitySteps["CODE_ACTION"], required: ["type","step_index","source","status","created_at"], declared: ["type","step_index","source","status","created_at","content","truncated_fields"] },
+      "INVOKE_SUBAGENT": { validator: v.antigravitySteps["INVOKE_SUBAGENT"], required: ["type","step_index","source","status","created_at"], declared: ["type","step_index","source","status","created_at","content","truncated_fields"] },
+      "FINISH": { validator: v.antigravitySteps["FINISH"], required: ["type","step_index","source","status","created_at"], declared: ["type","step_index","source","status","created_at","content","truncated_fields"] },
+      "SYSTEM_MESSAGE": { validator: v.antigravitySteps["SYSTEM_MESSAGE"], required: ["type","step_index","source","status","created_at"], declared: ["type","step_index","source","status","created_at","content","truncated_fields"] },
+      "EPHEMERAL_MESSAGE": { validator: v.antigravitySteps["EPHEMERAL_MESSAGE"], required: ["type","step_index","source","status","created_at"], declared: ["type","step_index","source","status","created_at","content","truncated_fields"] },
+      "CHECKPOINT": { validator: v.antigravitySteps["CHECKPOINT"], required: ["type","step_index","source","status","created_at"], declared: ["type","step_index","source","status","created_at","content","input_tokens","output_tokens","cache_read_tokens","truncated_fields"] },
+      "CONVERSATION_HISTORY": { validator: v.antigravitySteps["CONVERSATION_HISTORY"], required: ["type","step_index","source","status","created_at"], declared: ["type","step_index","source","status","created_at","content","truncated_fields"] },
+      "ERROR_MESSAGE": { validator: v.antigravitySteps["ERROR_MESSAGE"], required: ["type","step_index","source","status","created_at"], declared: ["type","step_index","source","status","created_at","content","error","error_code","truncated_fields"] },
+    },
+  },
+  {
     id: "claude-code.blocks",
     cli: "claude.block",
     title: "Claude Code message content block",
@@ -48,6 +74,7 @@ export const catalog: readonly CatalogEntry[] = [
       "token_usage_record": { validator: v.codexRecords["token_usage_record"], required: ["type","timestamp","payload"], declared: ["type","timestamp","payload","ordinal","metadata"] },
       "inter_agent_communication_metadata": { validator: v.codexRecords["inter_agent_communication_metadata"], required: ["type","timestamp","payload"], declared: ["type","timestamp","payload","ordinal","metadata"] },
       "world_state": { validator: v.codexRecords["world_state"], required: ["type","timestamp","payload"], declared: ["type","timestamp","payload","ordinal","metadata"] },
+      "realtime_item": { validator: v.codexRecords["realtime_item"], required: ["type","timestamp","payload"], declared: ["type","timestamp","payload","ordinal","metadata"] },
     },
   },
   {

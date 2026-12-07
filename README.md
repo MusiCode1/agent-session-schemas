@@ -1,6 +1,6 @@
 # agent-session-schemas
 
-Schemas for the files that coding agents write to disk: Claude Code, Codex, Cursor and OpenCode so far.
+Schemas for the files that coding agents write to disk: Claude Code, Codex, Antigravity, Cursor and OpenCode so far.
 They are measured against real session stores, not copied from documentation.
 They come with strict [ArkType](https://arktype.io) validators and a checker that tells you when a vendor changes its format.
 
@@ -21,7 +21,8 @@ This repository is meant to be the shared part.
 |---|---|---|---|
 | `claude-code.records` | Claude Code | `~/.claude/projects/**/*.jsonl` | one line |
 | `claude-code.blocks` | Claude Code | same | one element of `message.content` |
-| `codex.records` | Codex | `~/.codex/sessions/**/rollout-*.jsonl` | one line (envelope only; payloads not modeled yet) |
+| `codex.records` | Codex | `~/.codex/{sessions,archived_sessions}/**/rollout-*.jsonl` | one line (envelope only; payloads not modeled yet) |
+| `antigravity.steps` | Antigravity CLI | `~/.gemini/antigravity-cli/brain/*/.system_generated/logs/transcript_full.jsonl` | one line |
 | `cursor.blobs` | Cursor CLI | `~/.cursor/{chats,acp-sessions}/**/store.db` | a JSON blob with a `role` |
 | `cursor.meta` | Cursor CLI | same | the hex-encoded JSON in table `meta` |
 | `opencode.session` | OpenCode | `~/.local/share/opencode/opencode.db` | one row of table `session` |
@@ -51,7 +52,7 @@ validateRecord(schemaFor("claude"), record);
 Install from GitHub, pinned to a tag:
 
 ```sh
-bun add github:MusiCode1/agent-session-schemas#v0.1.0
+bun add github:MusiCode1/agent-session-schemas#v0.2.0
 ```
 
 The package ships TypeScript sources and targets Bun (`checkCorpus` uses `bun:sqlite`).

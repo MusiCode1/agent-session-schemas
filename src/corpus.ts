@@ -13,7 +13,7 @@ import type { CatalogEntry } from "./catalog-types";
 import { schemaFor, validateRecord, type Violation } from "./validate";
 
 /** Corpus groups, selectable with `only`. */
-export const SOURCES = ["claude", "codex", "cursor", "opencode"] as const;
+export const SOURCES = ["claude", "codex", "antigravity", "cursor", "opencode"] as const;
 export type Source = (typeof SOURCES)[number];
 
 export type CheckOptions = {
@@ -69,7 +69,18 @@ export function checkCorpus(opts: CheckOptions = {}): CheckReport {
     }
   };
 
-  const walkJsonl = (root: string, cb: (o: unknown, where: string, state: { version?: string }) => void) => {
+  type OnLine = (o: unknown, where: string, state: { version?: string }) => void;
+  const readJsonl = (p: string, cb: OnLine) => {
+    let text: string; try { text = readFileSync(p, "utf8"); } catch { return; }
+    const state: { version?: string } = {};
+    for (const line of text.split("\n")) {
+      const s = line.trim(); if (!s) continue;
+      let o: unknown;
+      try { o = JSON.parse(s); } catch { continue; } // a truncated last line is normal in a live file
+      cb(o, p, state);
+    }
+  };
+  const walkJsonl = (root: string, cb: OnLine) => {
     if (!existsSync(root)) return;
     const stack = [root];
     let files = 0;
@@ -83,14 +94,7 @@ export function checkCorpus(opts: CheckOptions = {}): CheckReport {
         if (st.isDirectory()) { stack.push(p); continue; }
         if (!e.endsWith(".jsonl")) continue;
         if (limit && ++files > limit) return;
-        let text: string; try { text = readFileSync(p, "utf8"); } catch { continue; }
-        const state: { version?: string } = {};
-        for (const line of text.split("\n")) {
-          const s = line.trim(); if (!s) continue;
-          let o: unknown;
-          try { o = JSON.parse(s); } catch { continue; } // a truncated last line is normal in a live file
-          cb(o, p, state);
-        }
+        readJsonl(p, cb);
       }
     }
   };
@@ -110,13 +114,23 @@ export function checkCorpus(opts: CheckOptions = {}): CheckReport {
 
   if (!opts.only || opts.only === "codex") {
     const codex = schemaFor("codex");
-    walkJsonl(join(home, ".codex", "sessions"), (o, where, state) => {
+    for (const name of ["sessions", "archived_sessions"]) walkJsonl(join(home, ".codex", name), (o, where, state) => {
       if (field(o, "type") === "session_meta") {
         const v = field(field(o, "payload"), "cli_version");
         if (typeof v === "string") state.version = v;
       }
       check(codex, o, where, state.version);
     });
+  }
+
+  if (!opts.only || opts.only === "antigravity") {
+    const step = schemaFor("antigravity");
+    const list = (d: string): string[] => { try { return readdirSync(d); } catch { return []; } };
+    const t3 = join(home, ".t3", "userdata", "providers", "antigravity");
+    const roots = [join(home, ".gemini", "antigravity-cli"), ...list(t3).map((i) => join(t3, i, "antigravity-acp"))];
+    const transcripts = roots.flatMap((r) => list(join(r, "brain")).map((id) =>
+      join(r, "brain", id, ".system_generated", "logs", "transcript_full.jsonl"))).filter((p) => existsSync(p));
+    for (const p of limit ? transcripts.slice(0, limit) : transcripts) readJsonl(p, (o, where) => check(step, o, where));
   }
 
   if (!opts.only || opts.only === "cursor") {

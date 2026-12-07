@@ -2,7 +2,7 @@
 /**
  * agent-session-schemas CLI.
  *
- *   check [--cli claude|codex|cursor|opencode] [--limit N] [--examples N] [--json] [--home DIR]
+ *   check [--cli claude|codex|antigravity|cursor|opencode] [--limit N] [--examples N] [--json] [--home DIR]
  *       Validate local sessions; exit 1 when anything does not match.
  *   drift --state-dir DIR [--cli ...] [--home DIR]
  *       Run check and record what appeared or went away since the last run.

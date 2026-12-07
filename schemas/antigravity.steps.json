@@ -1,0 +1,707 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MusiCode1/agent-session-schemas/main/schemas/antigravity.steps.json",
+  "title": "Antigravity transcript step",
+  "x-cli": "antigravity",
+  "x-source": {
+    "agent": "Antigravity",
+    "location": "~/.gemini/antigravity-cli/brain/*/.system_generated/logs/transcript_full.jsonl",
+    "format": "jsonl",
+    "unit": "one JSON object per line"
+  },
+  "x-provenance": "measured",
+  "x-discriminator": "type",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/USER_INPUT"
+    },
+    {
+      "$ref": "#/$defs/PLANNER_RESPONSE"
+    },
+    {
+      "$ref": "#/$defs/GENERIC"
+    },
+    {
+      "$ref": "#/$defs/RUN_COMMAND"
+    },
+    {
+      "$ref": "#/$defs/VIEW_FILE"
+    },
+    {
+      "$ref": "#/$defs/LIST_DIRECTORY"
+    },
+    {
+      "$ref": "#/$defs/GREP_SEARCH"
+    },
+    {
+      "$ref": "#/$defs/FIND"
+    },
+    {
+      "$ref": "#/$defs/SEARCH_WEB"
+    },
+    {
+      "$ref": "#/$defs/CODE_ACTION"
+    },
+    {
+      "$ref": "#/$defs/INVOKE_SUBAGENT"
+    },
+    {
+      "$ref": "#/$defs/FINISH"
+    },
+    {
+      "$ref": "#/$defs/SYSTEM_MESSAGE"
+    },
+    {
+      "$ref": "#/$defs/EPHEMERAL_MESSAGE"
+    },
+    {
+      "$ref": "#/$defs/CHECKPOINT"
+    },
+    {
+      "$ref": "#/$defs/CONVERSATION_HISTORY"
+    },
+    {
+      "$ref": "#/$defs/ERROR_MESSAGE"
+    }
+  ],
+  "$defs": {
+    "USER_INPUT": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "USER_INPUT"
+        },
+        "step_index": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "truncated_fields": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "step_index",
+        "source",
+        "status",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "PLANNER_RESPONSE": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "PLANNER_RESPONSE"
+        },
+        "step_index": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "thinking": {
+          "type": "string"
+        },
+        "tool_calls": {
+          "type": "array"
+        },
+        "model": {
+          "type": "string"
+        },
+        "input_tokens": {
+          "type": "number"
+        },
+        "output_tokens": {
+          "type": "number"
+        },
+        "cache_read_tokens": {
+          "type": "number"
+        },
+        "truncated_fields": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "step_index",
+        "source",
+        "status",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "GENERIC": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "GENERIC"
+        },
+        "step_index": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "media": {
+          "type": "array"
+        },
+        "error": {
+          "type": "string"
+        },
+        "truncated_fields": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "step_index",
+        "source",
+        "status",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "RUN_COMMAND": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "RUN_COMMAND"
+        },
+        "step_index": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "exit_code": {
+          "type": "number"
+        },
+        "truncated_fields": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "step_index",
+        "source",
+        "status",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "VIEW_FILE": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "VIEW_FILE"
+        },
+        "step_index": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "truncated_fields": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "step_index",
+        "source",
+        "status",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "LIST_DIRECTORY": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "LIST_DIRECTORY"
+        },
+        "step_index": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "truncated_fields": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "step_index",
+        "source",
+        "status",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "GREP_SEARCH": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "GREP_SEARCH"
+        },
+        "step_index": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "truncated_fields": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "step_index",
+        "source",
+        "status",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "FIND": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "FIND"
+        },
+        "step_index": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "truncated_fields": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "step_index",
+        "source",
+        "status",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "SEARCH_WEB": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "SEARCH_WEB"
+        },
+        "step_index": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "truncated_fields": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "step_index",
+        "source",
+        "status",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "CODE_ACTION": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "CODE_ACTION"
+        },
+        "step_index": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "truncated_fields": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "step_index",
+        "source",
+        "status",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "INVOKE_SUBAGENT": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "INVOKE_SUBAGENT"
+        },
+        "step_index": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "truncated_fields": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "step_index",
+        "source",
+        "status",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "FINISH": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "FINISH"
+        },
+        "step_index": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "truncated_fields": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "step_index",
+        "source",
+        "status",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "SYSTEM_MESSAGE": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "SYSTEM_MESSAGE"
+        },
+        "step_index": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "truncated_fields": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "step_index",
+        "source",
+        "status",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "EPHEMERAL_MESSAGE": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "EPHEMERAL_MESSAGE"
+        },
+        "step_index": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "truncated_fields": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "step_index",
+        "source",
+        "status",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "CHECKPOINT": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "CHECKPOINT"
+        },
+        "step_index": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "input_tokens": {
+          "type": "number"
+        },
+        "output_tokens": {
+          "type": "number"
+        },
+        "cache_read_tokens": {
+          "type": "number"
+        },
+        "truncated_fields": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "step_index",
+        "source",
+        "status",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "CONVERSATION_HISTORY": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "CONVERSATION_HISTORY"
+        },
+        "step_index": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "truncated_fields": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "step_index",
+        "source",
+        "status",
+        "created_at"
+      ],
+      "additionalProperties": false
+    },
+    "ERROR_MESSAGE": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "ERROR_MESSAGE"
+        },
+        "step_index": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "error": {
+          "type": "string"
+        },
+        "error_code": {
+          "type": "number"
+        },
+        "truncated_fields": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "step_index",
+        "source",
+        "status",
+        "created_at"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "description": "One line per step. transcript_full.jsonl has complete values; transcript.jsonl next to it has the same steps with long values cut, and names the cut keys in truncated_fields. logs/chunks/ holds the same bytes split into parts. Lines are appended and are not always in step_index order. source is USER_EXPLICIT, MODEL or SYSTEM. T3 Code's Antigravity provider writes the same layout under ~/.t3/userdata/providers/antigravity/*/antigravity-acp/."
+}

@@ -19,7 +19,7 @@ bun run generate
 bun run check:generated
 bun test
 bun run typecheck
-bun src/cli.ts check [--cli claude|codex|cursor|opencode] [--limit N] [--json]
+bun src/cli.ts check [--cli claude|codex|antigravity|cursor|opencode] [--limit N] [--json]
 bun src/cli.ts drift --state-dir DIR
 ```
 

@@ -5,7 +5,7 @@
   "x-cli": "codex",
   "x-source": {
     "agent": "Codex",
-    "location": "~/.codex/sessions/**/rollout-*.jsonl",
+    "location": "~/.codex/{sessions,archived_sessions}/**/rollout-*.jsonl",
     "format": "jsonl",
     "unit": "one JSON object per line"
   },
@@ -35,6 +35,9 @@
     },
     {
       "$ref": "#/$defs/world_state"
+    },
+    {
+      "$ref": "#/$defs/realtime_item"
     }
   ],
   "$defs": {
@@ -253,7 +256,34 @@
         "payload"
       ],
       "additionalProperties": false
+    },
+    "realtime_item": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "realtime_item"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "object"
+        },
+        "ordinal": {
+          "type": "number"
+        },
+        "metadata": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "timestamp",
+        "payload"
+      ],
+      "additionalProperties": false
     }
   },
-  "description": "Every line is {timestamp, type, payload} plus optional ordinal/metadata. The payload shape depends on type (and payload.type) and is not modeled here yet. token_usage_record is where Codex writes token usage."
+  "description": "Every line is {timestamp, type, payload} plus optional ordinal/metadata. The payload shape depends on type (and payload.type) and is not modeled here yet. token_usage_record is where Codex writes token usage. realtime_item is where Codex writes a voice conversation, one transcript_segment payload per utterance."
 }
