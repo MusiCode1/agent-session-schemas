@@ -155,7 +155,7 @@ export function checkCorpus(opts: CheckOptions = {}): CheckReport {
         else if (match(e)) out.push(p);
       }
     }
-    return out;
+    return out.sort(); // the same order on every file system
   };
   const capped = <T>(xs: T[]): T[] => (limit ? xs.slice(0, limit) : xs);
   const walkJsonl = (root: string, cb: OnLine) => {

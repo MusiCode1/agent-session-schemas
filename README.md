@@ -64,7 +64,7 @@ validateRecord(schemaFor("claude"), record);
 Install from GitHub, pinned to a tag:
 
 ```sh
-bun add github:MusiCode1/agent-session-schemas#v0.4.0
+bun add github:MusiCode1/agent-session-schemas#v0.4.1
 ```
 
 The package ships TypeScript sources and targets Bun (`checkCorpus` uses `bun:sqlite`).
