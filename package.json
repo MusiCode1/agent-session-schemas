@@ -1,6 +1,6 @@
 {
   "name": "agent-session-schemas",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Measured schemas for the on-disk session formats of coding agents (Claude Code, Codex, Antigravity, Cursor, OpenCode, ...), with ArkType validators and a drift checker.",
   "license": "MIT",
   "type": "module",

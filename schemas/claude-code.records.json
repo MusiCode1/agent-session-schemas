@@ -42,6 +42,24 @@
     },
     {
       "$ref": "#/$defs/api-request-blob"
+    },
+    {
+      "$ref": "#/$defs/session-owner"
+    },
+    {
+      "$ref": "#/$defs/tools-used"
+    },
+    {
+      "$ref": "#/$defs/data-flow-records"
+    },
+    {
+      "$ref": "#/$defs/data-flow-incomplete"
+    },
+    {
+      "$ref": "#/$defs/pr-link"
+    },
+    {
+      "$ref": "#/$defs/derived-from"
     }
   ],
   "$defs": {
@@ -229,6 +247,90 @@
             "string",
             "object"
           ]
+        },
+        "sandboxed": {
+          "type": "boolean"
+        },
+        "dataFlowOn": {
+          "type": "boolean"
+        },
+        "toolResultScreened": {
+          "type": "boolean"
+        },
+        "turnAttributionKey": {
+          "type": "string"
+        },
+        "forkedFrom": {
+          "type": "object"
+        },
+        "rowSource": {
+          "type": "string"
+        },
+        "turnPromptId": {
+          "type": "string"
+        },
+        "sentAtMs": {
+          "type": "number"
+        },
+        "mcpCallNotReadOnly": {
+          "type": "string"
+        },
+        "summarizedTurnPromptUuids": {
+          "type": "array"
+        },
+        "queueSkipSlashCommands": {
+          "type": "boolean"
+        },
+        "refusedMessageId": {
+          "type": "string"
+        },
+        "wakeupSource": {
+          "type": "string"
+        },
+        "toolEndsTurn": {
+          "type": "boolean"
+        },
+        "hookText": {
+          "type": "boolean"
+        },
+        "hookTextLead": {
+          "type": "string"
+        },
+        "holdsPersonsWords": {
+          "type": "boolean"
+        },
+        "queueTranscriptOnly": {
+          "type": "boolean"
+        },
+        "isVirtual": {
+          "type": "boolean"
+        },
+        "ownNote": {
+          "type": "boolean"
+        },
+        "refusalRetry": {
+          "type": "boolean"
+        },
+        "joinedNoticeLengths": {
+          "type": "array"
+        },
+        "joinedNoticeOwn": {
+          "type": "array"
+        },
+        "joinedNoticeRunIds": {
+          "type": "array"
+        },
+        "repeatsCompactSummary": {
+          "type": "boolean"
+        },
+        "toolResultRemedy": {
+          "type": "object"
+        },
+        "toolDenialBeforeRun": {
+          "type": "boolean"
+        },
+        "retractedMessageUuids": {
+          "type": "array"
         }
       },
       "required": [
@@ -418,6 +520,27 @@
             "string",
             "object"
           ]
+        },
+        "promptCacheRequested": {
+          "type": "string"
+        },
+        "madeBy": {
+          "type": "string"
+        },
+        "dataFlowOn": {
+          "type": "boolean"
+        },
+        "toolInputStreamMs": {
+          "type": "number"
+        },
+        "forkedFrom": {
+          "type": "object"
+        },
+        "refusedMessageId": {
+          "type": "string"
+        },
+        "failedResponseHadNoToolCall": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -468,6 +591,18 @@
         },
         "requestDigest": {
           "type": "string"
+        },
+        "base": {
+          "type": "string"
+        },
+        "agentId": {
+          "type": "string"
+        },
+        "thread": {
+          "type": "object"
+        },
+        "echoWireToolInputs": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -499,6 +634,9 @@
         },
         "shape": {
           "type": "object"
+        },
+        "agentId": {
+          "type": "string"
         }
       },
       "required": [
@@ -523,12 +661,175 @@
         },
         "message": {
           "type": "object"
+        },
+        "agentId": {
+          "type": "string"
         }
       },
       "required": [
         "type",
         "sessionId",
         "hash"
+      ],
+      "additionalProperties": false
+    },
+    "session-owner": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "session-owner"
+        },
+        "accountUuid": {
+          "type": "string"
+        },
+        "organizationUuid": {
+          "type": "string"
+        },
+        "sessionId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "accountUuid",
+        "organizationUuid",
+        "sessionId"
+      ],
+      "additionalProperties": false
+    },
+    "tools-used": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "tools-used"
+        },
+        "tools": {
+          "type": "array"
+        },
+        "sessionId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "tools",
+        "sessionId"
+      ],
+      "additionalProperties": false
+    },
+    "data-flow-records": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "data-flow-records"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "v": {
+          "type": "number"
+        },
+        "records": {
+          "type": "array"
+        },
+        "snapshot": {
+          "type": "boolean"
+        },
+        "agentId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "sessionId",
+        "v",
+        "records"
+      ],
+      "additionalProperties": false
+    },
+    "data-flow-incomplete": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "data-flow-incomplete"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "v": {
+          "type": "number"
+        },
+        "codes": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "sessionId",
+        "v",
+        "codes"
+      ],
+      "additionalProperties": false
+    },
+    "pr-link": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "pr-link"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "prNumber": {
+          "type": "number"
+        },
+        "prUrl": {
+          "type": "string"
+        },
+        "prRepository": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "sessionId",
+        "prNumber",
+        "prUrl",
+        "prRepository",
+        "timestamp"
+      ],
+      "additionalProperties": false
+    },
+    "derived-from": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "derived-from"
+        },
+        "sessionId": {
+          "type": "string"
+        },
+        "v": {
+          "type": "number"
+        },
+        "sessions": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "sessionId",
+        "v",
+        "sessions"
       ],
       "additionalProperties": false
     }

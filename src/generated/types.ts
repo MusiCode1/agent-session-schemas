@@ -208,6 +208,7 @@ export type AntigravitySteps = AntigravityStepsUSERINPUT | AntigravityStepsPLANN
 export interface ClaudeCodeBlocksText {
   "type": "text";
   "text": string;
+  "citations"?: unknown[];
 }
 
 /** Claude Code message content block: `tool_use` */
@@ -252,8 +253,15 @@ export interface ClaudeCodeBlocksToolAddition {
   "tool": Record<string, unknown>;
 }
 
+/** Claude Code message content block: `fallback` */
+export interface ClaudeCodeBlocksFallback {
+  "type": "fallback";
+  "from": Record<string, unknown>;
+  "to": Record<string, unknown>;
+}
+
 /** Claude Code message content block (any modeled kind) */
-export type ClaudeCodeBlocks = ClaudeCodeBlocksText | ClaudeCodeBlocksToolUse | ClaudeCodeBlocksToolResult | ClaudeCodeBlocksThinking | ClaudeCodeBlocksRedactedThinking | ClaudeCodeBlocksImage | ClaudeCodeBlocksToolAddition;
+export type ClaudeCodeBlocks = ClaudeCodeBlocksText | ClaudeCodeBlocksToolUse | ClaudeCodeBlocksToolResult | ClaudeCodeBlocksThinking | ClaudeCodeBlocksRedactedThinking | ClaudeCodeBlocksImage | ClaudeCodeBlocksToolAddition | ClaudeCodeBlocksFallback;
 
 /** Claude Code session record: `user` */
 export interface ClaudeCodeRecordsUser {
@@ -308,6 +316,34 @@ export interface ClaudeCodeRecordsUser {
   "serverClassifierRequest"?: Record<string, unknown> | string;
   "serverClassifierContext"?: Record<string, unknown> | string;
   "turnPosition"?: number | string | Record<string, unknown>;
+  "sandboxed"?: boolean;
+  "dataFlowOn"?: boolean;
+  "toolResultScreened"?: boolean;
+  "turnAttributionKey"?: string;
+  "forkedFrom"?: Record<string, unknown>;
+  "rowSource"?: string;
+  "turnPromptId"?: string;
+  "sentAtMs"?: number;
+  "mcpCallNotReadOnly"?: string;
+  "summarizedTurnPromptUuids"?: unknown[];
+  "queueSkipSlashCommands"?: boolean;
+  "refusedMessageId"?: string;
+  "wakeupSource"?: string;
+  "toolEndsTurn"?: boolean;
+  "hookText"?: boolean;
+  "hookTextLead"?: string;
+  "holdsPersonsWords"?: boolean;
+  "queueTranscriptOnly"?: boolean;
+  "isVirtual"?: boolean;
+  "ownNote"?: boolean;
+  "refusalRetry"?: boolean;
+  "joinedNoticeLengths"?: unknown[];
+  "joinedNoticeOwn"?: unknown[];
+  "joinedNoticeRunIds"?: unknown[];
+  "repeatsCompactSummary"?: boolean;
+  "toolResultRemedy"?: Record<string, unknown>;
+  "toolDenialBeforeRun"?: boolean;
+  "retractedMessageUuids"?: unknown[];
 }
 
 /** Claude Code session record: `assistant` */
@@ -360,6 +396,13 @@ export interface ClaudeCodeRecordsAssistant {
   "serverClassifierRequest"?: Record<string, unknown> | string;
   "serverClassifierContext"?: Record<string, unknown> | string;
   "turnPosition"?: number | string | Record<string, unknown>;
+  "promptCacheRequested"?: string;
+  "madeBy"?: string;
+  "dataFlowOn"?: boolean;
+  "toolInputStreamMs"?: number;
+  "forkedFrom"?: Record<string, unknown>;
+  "refusedMessageId"?: string;
+  "failedResponseHadNoToolCall"?: boolean;
 }
 
 /** Claude Code session record: `api-request` */
@@ -376,6 +419,10 @@ export interface ClaudeCodeRecordsApiRequest {
   "tail"?: unknown[];
   "cacheControl"?: unknown[];
   "requestDigest"?: string;
+  "base"?: string;
+  "agentId"?: string;
+  "thread"?: Record<string, unknown>;
+  "echoWireToolInputs"?: boolean;
 }
 
 /** Claude Code session record: `api-request-shape` */
@@ -386,6 +433,7 @@ export interface ClaudeCodeRecordsApiRequestShape {
   "timestamp"?: string;
   "version"?: string;
   "shape"?: Record<string, unknown>;
+  "agentId"?: string;
 }
 
 /** Claude Code session record: `api-request-blob` */
@@ -394,10 +442,62 @@ export interface ClaudeCodeRecordsApiRequestBlob {
   "sessionId": string;
   "hash": string;
   "message"?: Record<string, unknown>;
+  "agentId"?: string;
+}
+
+/** Claude Code session record: `session-owner` */
+export interface ClaudeCodeRecordsSessionOwner {
+  "type": "session-owner";
+  "accountUuid": string;
+  "organizationUuid": string;
+  "sessionId": string;
+}
+
+/** Claude Code session record: `tools-used` */
+export interface ClaudeCodeRecordsToolsUsed {
+  "type": "tools-used";
+  "tools": unknown[];
+  "sessionId": string;
+}
+
+/** Claude Code session record: `data-flow-records` */
+export interface ClaudeCodeRecordsDataFlowRecords {
+  "type": "data-flow-records";
+  "sessionId": string;
+  "v": number;
+  "records": unknown[];
+  "snapshot"?: boolean;
+  "agentId"?: string;
+}
+
+/** Claude Code session record: `data-flow-incomplete` */
+export interface ClaudeCodeRecordsDataFlowIncomplete {
+  "type": "data-flow-incomplete";
+  "sessionId": string;
+  "v": number;
+  "codes": unknown[];
+}
+
+/** Claude Code session record: `pr-link` */
+export interface ClaudeCodeRecordsPrLink {
+  "type": "pr-link";
+  "sessionId": string;
+  "prNumber": number;
+  "prUrl": string;
+  "prRepository": string;
+  "timestamp": string;
+}
+
+/** Claude Code session record: `derived-from` */
+export interface ClaudeCodeRecordsDerivedFrom {
+  "type": "derived-from";
+  "sessionId": string;
+  "v": number;
+  "sessions": unknown[];
 }
 
 /** Claude Code session record (any modeled kind) */
-export type ClaudeCodeRecords = ClaudeCodeRecordsUser | ClaudeCodeRecordsAssistant | ClaudeCodeRecordsApiRequest | ClaudeCodeRecordsApiRequestShape | ClaudeCodeRecordsApiRequestBlob;
+export type ClaudeCodeRecords = ClaudeCodeRecordsUser | ClaudeCodeRecordsAssistant | ClaudeCodeRecordsApiRequest | ClaudeCodeRecordsApiRequestShape | ClaudeCodeRecordsApiRequestBlob | ClaudeCodeRecordsSessionOwner | ClaudeCodeRecordsToolsUsed | ClaudeCodeRecordsDataFlowRecords | ClaudeCodeRecordsDataFlowIncomplete | ClaudeCodeRecordsPrLink | ClaudeCodeRecordsDerivedFrom;
 
 /** Codex rollout record: `session_meta` */
 export interface CodexRecordsSessionMeta {

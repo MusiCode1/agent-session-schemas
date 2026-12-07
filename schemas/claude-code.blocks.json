@@ -37,6 +37,9 @@
     },
     {
       "$ref": "#/$defs/tool_addition"
+    },
+    {
+      "$ref": "#/$defs/fallback"
     }
   ],
   "$defs": {
@@ -49,6 +52,9 @@
         },
         "text": {
           "type": "string"
+        },
+        "citations": {
+          "type": "array"
         }
       },
       "required": [
@@ -182,6 +188,27 @@
       "required": [
         "type",
         "tool"
+      ],
+      "additionalProperties": false
+    },
+    "fallback": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "fallback"
+        },
+        "from": {
+          "type": "object"
+        },
+        "to": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "type",
+        "from",
+        "to"
       ],
       "additionalProperties": false
     }
